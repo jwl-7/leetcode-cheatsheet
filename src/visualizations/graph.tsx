@@ -245,38 +245,39 @@ export const kahn: GraphVisualization = {
     }
 }
 
-// both snippets take the cheapest edge left, one from a sorted list and one from a heap
-const spanningTree = (isHeap: boolean): GraphVisualization => ({
+const MST_NODES = place({ A: [45, 100], B: [150, 40], C: [150, 160], D: [260, 40], E: [340, 130] })
+const MST_EDGES = ([['C', 'D', 4], ['A', 'B', 1], ['C', 'E', 7], ['A', 'C', 3], ['D', 'E', 6], ['B', 'C', 2], ['B', 'D', 5]] as const)
+    .map(([from, to, label]) => ({ from, to, label }))
+const MST_SIZE: [number, number] = [385, 200]
+
+export const kruskal: GraphVisualization = {
     view: 'graph',
     goal: 'Connect every node for the lowest total cost',
-    size: [385, 200],
+    size: MST_SIZE,
     build: () => {
-        const nodes = place({ A: [45, 100], B: [150, 40], C: [150, 160], D: [260, 40], E: [340, 130] })
-        const edges = ([['C', 'D', 4], ['A', 'B', 1], ['C', 'E', 7], ['A', 'C', 3], ['D', 'E', 6], ['B', 'C', 2], ['B', 'D', 5]] as const)
-            .map(([from, to, label]) => ({ from, to, label }))
-        let left = [...edges]
-        let groups = nodes.map(({ id }) => id)
+        let left = [...MST_EDGES]
+        let groups = MST_NODES.map(({ id }) => id)
         const chosen: string[] = []
         const frames: GraphFrame[] = []
         let total = 0
 
         const push = (caption: string, activeEdge?: string) => frames.push({
             caption,
-            nodes,
-            edges,
+            nodes: MST_NODES,
+            edges: MST_EDGES,
             activeEdge,
-            visited: nodes.map(({ id }) => id).filter(id => chosen.some(edge => edge.includes(id))),
+            visited: MST_NODES.map(({ id }) => id).filter(id => chosen.some(edge => edge.includes(id))),
             walked: [...chosen],
             stats: [{ label: 'cost', value: total }],
             strips: [
-                { label: isHeap ? 'heap' : 'edges', values: left.map(({ from, to, label }) => `${from}${to} ${label}`) },
+                { label: 'edges', values: left.map(({ from, to, label }) => `${from}${to} ${label}`) },
                 { label: 'groups', values: [...groups] }
             ]
         })
 
         push('Every node starts in a group of its own')
         left.sort((a, b) => a.label - b.label)
-        push(isHeap ? 'The heap keeps the cheapest edge first' : 'Sort the edges, cheapest first')
+        push('Sort the edges, cheapest first')
         while (left.length) {
             const [edge] = left
             const { from, to, label } = edge
@@ -294,7 +295,62 @@ const spanningTree = (isHeap: boolean): GraphVisualization => ({
         push(`Every node is connected, for a total cost of ${total}`)
         return frames
     }
-})
+}
 
-export const kruskal = spanningTree(false)
-export const prim = spanningTree(true)
+export const prim: GraphVisualization = {
+    view: 'graph',
+    goal: 'Grow one tree from A, always adding the cheapest edge out of it',
+    size: MST_SIZE,
+    build: () => {
+        const heap: { cost: number, from: string, to: string }[] = []
+        const seen = ['A']
+        const chosen: string[] = []
+        const frames: GraphFrame[] = []
+        let total = 0
+
+        const push = (caption: string, active?: string, activeEdge?: string) => frames.push({
+            caption,
+            nodes: MST_NODES,
+            edges: MST_EDGES,
+            active,
+            activeEdge,
+            waiting: heap.map(({ to }) => to),
+            visited: [...seen],
+            walked: [...chosen],
+            stats: [{ label: 'cost', value: total }],
+            strips: [
+                { label: 'heap', values: heap.map(({ cost, from, to }) => `${from}${to} ${cost}`) },
+                { label: 'seen', values: [...seen] }
+            ]
+        })
+        // the edges from a node to the ones that aren't in the tree yet
+        const addEdges = (node: string) => {
+            const fresh = MST_EDGES.filter(({ from, to }) => from === node || to === node)
+                .map(({ from, to, label }) => ({ cost: label, from: node, to: from === node ? to : from }))
+                .filter(({ to }) => !seen.includes(to))
+            heap.push(...fresh)
+            heap.sort((a, b) => a.cost - b.cost)
+            push(fresh.length
+                ? `Add the edges from ${node} to ${fresh.map(({ to }) => to).sort().join(' and ')} to the heap`
+                : `${node} has no edges to new nodes`, node)
+        }
+
+        push('Start the tree with just A')
+        addEdges('A')
+        while (heap.length) {
+            const { cost, from, to } = heap.shift()!
+            const edge = edgeBetween(from, to)
+            if (seen.includes(to)) {
+                push(`${from}${to} is cheapest, but ${to} is in the tree already, so skip it`, undefined, edge)
+                continue
+            }
+            seen.push(to)
+            chosen.push(edge)
+            total += cost
+            push(`${from}${to} is the cheapest at ${cost}, so ${to} joins the tree`, to, edge)
+            addEdges(to)
+        }
+        push(`The heap is empty, and the tree costs ${total}`)
+        return frames
+    }
+}

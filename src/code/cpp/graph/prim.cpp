@@ -1,25 +1,44 @@
-#include <vector>
-#include <queue>
-#include <algorithm>
 #include <functional>
+#include <queue>
 #include <tuple>
+#include <vector>
 
 using namespace std;
 
 
 vector<tuple<int, int, int>> prim_mst(int n, vector<tuple<int, int, int>>& edges) {
-    vector<tuple<int, int, int>> mst;
-    UnionFind uf(n);
-    make_heap(edges.begin(), edges.end(), greater<>());
+    using Edge = tuple<int, int, int>;
+    vector<vector<Edge>> graph(n);
 
-    while (!edges.empty()) {
-        auto [w, u, v] = edges.front();
-        pop_heap(edges.begin(), edges.end(), greater<>());
-        edges.pop_back();
+    for (auto& [w, u, v] : edges) {
+        graph[u].push_back({w, u, v});
+        graph[v].push_back({w, v, u});
+    }
 
-        if (!uf.connected(u, v)) {
-            uf.unionNodes(u, v);
-            mst.emplace_back(w, u, v);
+    vector<Edge> mst;
+    vector<bool> seen(n, false);
+    priority_queue<Edge, vector<Edge>, greater<Edge>> heap;
+
+    seen[0] = true;
+    for (auto& edge : graph[0]) {
+        heap.push(edge);
+    }
+
+    while (!heap.empty()) {
+        auto [w, u, v] = heap.top();
+        heap.pop();
+
+        if (seen[v]) {
+            continue;
+        }
+
+        seen[v] = true;
+        mst.emplace_back(w, u, v);
+
+        for (auto& edge : graph[v]) {
+            if (!seen[get<2>(edge)]) {
+                heap.push(edge);
+            }
         }
     }
 

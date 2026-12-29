@@ -1,16 +1,31 @@
-from heapq import heappop
+from heapq import heappop, heappush
 
 
 def prim_mst(n: int, edges: list[tuple[int, int, int]]) -> list[tuple[int, int, int]]:
+    graph = [[] for _ in range(n)]
+
+    for w, u, v in edges:
+        graph[u].append((w, u, v))
+        graph[v].append((w, v, u))
+
     mst = []
-    uf = UnionFind(n)
-    edges.sort()
+    seen = {0}
+    heap = []
 
-    while edges:
-        w, u, v = heappop(edges)
+    for edge in graph[0]:
+        heappush(heap, edge)
 
-        if not uf.connected(u, v):
-            uf.union(u, v)
-            mst.append((w, u, v))
+    while heap:
+        w, u, v = heappop(heap)
+
+        if v in seen:
+            continue
+
+        seen.add(v)
+        mst.append((w, u, v))
+
+        for edge in graph[v]:
+            if edge[2] not in seen:
+                heappush(heap, edge)
 
     return mst
