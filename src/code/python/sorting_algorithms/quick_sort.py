@@ -6,6 +6,7 @@ def quick_sort(arr: list) -> list:
 
     pivot = arr[n // 2]
     left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
     right = [x for x in arr if x > pivot]
 
-    return quick_sort(left) + [pivot] + quick_sort(right)
+    return quick_sort(left) + middle + quick_sort(right)
