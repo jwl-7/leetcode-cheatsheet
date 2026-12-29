@@ -1,7 +1,7 @@
 import styles from './Tabs.module.sass'
 
 import { Children, ReactElement, ReactNode } from 'react'
-import { useLanguage } from '@components/Language/LanguageProvider'
+import { Language, useLanguage } from '@components/Language/LanguageProvider'
 
 import Code from '@components/Code/Code'
 import CopyButton from '@components/CopyButton/CopyButton'
@@ -20,7 +20,7 @@ interface TabsProps {
 
 interface TabProps {
     code: string
-    language: 'python' | 'javascript' | 'java' | 'cpp' | 'ruby' | 'lua'
+    language: Language
 }
 
 const LANGUAGE_ICONS = {

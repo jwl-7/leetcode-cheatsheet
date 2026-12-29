@@ -3,6 +3,7 @@ import styles from './Code.module.sass'
 import { useEffect, useRef, useState } from 'react'
 import { useClickOutside } from '@/hooks/useClickOutside'
 
+import { Language } from '@components/Language/LanguageProvider'
 import clsx from '@utils/clsx'
 import hljs from 'highlight.js/lib/core'
 
@@ -22,7 +23,7 @@ hljs.registerLanguage('lua', lua)
 
 interface CodeProps {
     code: string
-    language: 'python' | 'javascript' | 'java' | 'cpp' | 'ruby' | 'lua'
+    language: Language
 }
 
 export default function Code({ code, language }: CodeProps) {

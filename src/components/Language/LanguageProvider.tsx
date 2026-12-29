@@ -6,7 +6,9 @@ import {
     useEffect,
 } from 'react'
 
-type Language = 'python' | 'javascript' | 'java' | 'cpp' | 'ruby'
+const LANGUAGES = ['python', 'javascript', 'java', 'cpp', 'ruby', 'lua'] as const
+
+export type Language = typeof LANGUAGES[number]
 
 interface LanguageContextType {
     selectedLanguage: Language
@@ -22,8 +24,8 @@ interface LanguageProviderProps {
 }
 
 export const LanguageProvider = ({ children }: LanguageProviderProps) => {
-    const initialLanguage: Language =
-        (localStorage.getItem('selectedLanguage') as Language) || 'python'
+    const savedLanguage = localStorage.getItem('selectedLanguage')
+    const initialLanguage = LANGUAGES.find(language => language === savedLanguage) ?? 'python'
 
     const [selectedLanguage, setSelectedLanguage] = useState<Language>(initialLanguage)
 
