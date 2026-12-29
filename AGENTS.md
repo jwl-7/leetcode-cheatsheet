@@ -5,7 +5,7 @@ Single-page cheatsheet of algorithm templates. React 19, TypeScript, Vite, Sass 
 ## Commands
 
 - `npm run dev`: dev server
-- `npm run build`: production build, does not typecheck. It writes to `dist/`, which is not committed. `docs/` is the old GitHub Pages build, kept only until the move to Cloudflare is finished.
+- `npm run build`: production build, does not typecheck. It writes to `dist/`, which is not committed. The old GitHub Pages address is served from the `pages` branch, which only holds a "site moved" page.
 - `npx tsc -p . --noEmit --composite false`: typecheck. `src/components/Code/Python.tsx` has old errors, anything else is new.
 - `npm run lint` is broken: ESLint 9 is installed but the config is still `.eslintrc.cjs`
 - There are no tests. Check changes with the typecheck, a build, and a look in the browser.
