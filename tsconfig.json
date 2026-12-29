@@ -37,5 +37,7 @@
         "noUnusedParameters": true,
         "noFallthroughCasesInSwitch": true
     },
-    "include": ["src", "@styles/styles.d.ts", "vite.config.ts"]
+    "include": ["src", "@styles/styles.d.ts", "vite.config.ts"],
+    // the snippets are shown as text, never run
+    "exclude": ["src/code"]
 }

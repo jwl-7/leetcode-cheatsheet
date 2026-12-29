@@ -1,12 +1,13 @@
 import styles from './Tabs.module.sass'
 
-import { Children, ReactElement, ReactNode } from 'react'
+import { ComponentType, useMemo } from 'react'
 import { Language, useLanguage } from '@components/Language/LanguageProvider'
 
 import Code from '@components/Code/Code'
 import CopyButton from '@components/CopyButton/CopyButton'
 import Visualizer from '@components/Visualizer/Visualizer'
 import { Visualization } from '@/visualizations/types'
+import getSnippets from '@utils/getSnippets'
 
 import SvgPython from '@icons/Python'
 import SvgJavascript from '@/icons/Javascript'
@@ -17,16 +18,12 @@ import SvgRuby from '@/icons/Ruby'
 
 interface TabsProps {
     title: string
+    // topic and name of the files in src/code, without the language or extension
+    snippet: string
     visualization?: Visualization
-    children: ReactNode
 }
 
-interface TabProps {
-    code: string
-    language: Language
-}
-
-const LANGUAGE_ICONS = {
+const LANGUAGE_ICONS: Record<Language, ComponentType> = {
     python: SvgPython,
     javascript: SvgJavascript,
     java: SvgJava,
@@ -35,38 +32,26 @@ const LANGUAGE_ICONS = {
     lua: SvgLua
 }
 
-export default function Tabs({ title, visualization, children }: TabsProps) {
+export default function Tabs({ title, snippet, visualization }: TabsProps) {
     const { selectedLanguage, setSelectedLanguage } = useLanguage()
-    const tabs = Children.toArray(children) as ReactElement<TabProps>[]
-    const activeIndex = tabs.findIndex(
-        (tab) => tab.props.language === selectedLanguage
-    )
-    let code = ''
-    try {
-        code = tabs[activeIndex].props.code
-    } catch (e) {
-        // debugger
-    }
-    const language = tabs[activeIndex].props.language
+    const tabs = useMemo(() => getSnippets(snippet), [snippet])
+    const activeTab = tabs.find(tab => tab.language === selectedLanguage) ?? tabs[0]
 
-    const changeTab = (index: number) => {
-        setSelectedLanguage(tabs[index].props.language)
-    }
-    const handleCopy = () => navigator.clipboard.writeText(code)
+    const handleCopy = () => navigator.clipboard.writeText(activeTab.code)
 
     const renderTabButtons = () => {
-        return tabs.map((tab, index) => {
-            const LanguageIcon = LANGUAGE_ICONS[tab.props.language]
-            const label = `view ${tab.props.language} code`
+        return tabs.map(tab => {
+            const LanguageIcon = LANGUAGE_ICONS[tab.language]
+            const label = `view ${tab.language} code`
 
             return (
                 <button
                     role="tab"
                     aria-label={label}
-                    aria-selected={index === activeIndex}
+                    aria-selected={tab === activeTab}
                     className={styles.tabButton}
-                    key={index}
-                    onClick={() => changeTab(index)}
+                    key={tab.language}
+                    onClick={() => setSelectedLanguage(tab.language)}
                 >
                     <LanguageIcon />
                 </button>
@@ -85,11 +70,8 @@ export default function Tabs({ title, visualization, children }: TabsProps) {
                 <CopyButton onClick={handleCopy} />
             </div>
             <div role="tabpanel" className="tabs-content">
-                <Code code={code} language={language} />
+                <Code code={activeTab.code} language={activeTab.language} />
             </div>
         </div>
     )
 }
-
-
-Tabs.Tab = (children: TabProps) => <>{children}</>

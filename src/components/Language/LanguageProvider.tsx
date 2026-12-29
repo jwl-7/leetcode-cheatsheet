@@ -6,7 +6,8 @@ import {
     useEffect,
 } from 'react'
 
-const LANGUAGES = ['python', 'javascript', 'java', 'cpp', 'ruby', 'lua'] as const
+// every language, in the order of the tabs
+export const LANGUAGES = ['python', 'javascript', 'java', 'cpp', 'ruby', 'lua'] as const
 
 export type Language = typeof LANGUAGES[number]
 
