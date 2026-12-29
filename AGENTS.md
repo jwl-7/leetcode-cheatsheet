@@ -1,11 +1,11 @@
 # LeetCode Cheatsheet
 
-Single-page cheatsheet of algorithm templates. React 19, TypeScript, Vite, Sass modules. Hosted on GitHub Pages at https://jwl-7.github.io/leetcode-cheatsheet/.
+Single-page cheatsheet of algorithm templates. React 19, TypeScript, Vite, Sass modules. Hosted on Cloudflare Pages at https://leetcode-cheatsheet.jonathanlusk.dev, which builds and deploys `main` on push.
 
 ## Commands
 
 - `npm run dev`: dev server
-- `npm run build`: production build, does not typecheck. It writes to `docs/`, which is the committed copy of the site, so never edit `docs/` by hand.
+- `npm run build`: production build, does not typecheck. It writes to `dist/`, which is not committed. `docs/` is the old GitHub Pages build, kept only until the move to Cloudflare is finished.
 - `npx tsc -p . --noEmit --composite false`: typecheck. `src/components/Code/Python.tsx` has old errors, anything else is new.
 - `npm run lint` is broken: ESLint 9 is installed but the config is still `.eslintrc.cjs`
 - There are no tests. Check changes with the typecheck, a build, and a look in the browser.
