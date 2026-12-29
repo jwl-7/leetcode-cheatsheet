@@ -1,0 +1,114 @@
+.visualizer
+    background-color: var(--accordion-content-background-color)
+    border: 1px solid var(--glass-border-color)
+    border-radius: 18px
+    margin-bottom: 16px
+    padding: 16px
+
+.header
+    display: flex
+    flex-wrap: wrap
+    gap: 8px 16px
+    justify-content: space-between
+    margin-bottom: 16px
+
+.goal
+    font-weight: 600
+    margin: 0
+
+.stats
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+
+.stat
+    background-color: var(--button-background-color)
+    border-radius: 999px
+    font-size: 0.875rem
+    padding: 2px 12px
+
+.strips
+    margin: 0 auto 12px
+    max-width: 470px
+
+.caption
+    margin: 0 0 12px
+    text-align: center
+
+    // keeps the controls still when a caption wraps
+    @media (max-width: 768px)
+        min-height: 3em
+
+.controls
+    align-items: center
+    display: flex
+    gap: 8px
+    margin: 0 auto
+    max-width: 520px
+
+    // the slider gets its own row, it's too short to drag next to the buttons
+    @media (max-width: 768px)
+        flex-wrap: wrap
+        justify-content: center
+
+    button
+        background-color: var(--button-background-color)
+        border: 1px solid var(--button-border-color)
+        border-radius: 999px
+        color: var(--button-text-color)
+        flex-shrink: 0
+        height: 40px
+        width: 40px
+
+        svg
+            height: 20px
+            width: 20px
+
+        @media (hover: hover) and (pointer: fine)
+            &:hover:not(:disabled)
+                background-color: var(--button-hover-color)
+                border-color: var(--accent-color)
+                box-shadow: var(--button-hover-shadow)
+                transform: translateY(-2px)
+
+        &:disabled
+            cursor: default
+            opacity: 0.4
+
+        &:focus-visible
+            outline: 2px solid var(--accent-color)
+            outline-offset: 2px
+
+    input
+        accent-color: var(--accent-color)
+        flex-grow: 1
+        min-width: 0
+
+        @media (max-width: 768px)
+            flex-basis: 100%
+            height: 24px
+            order: -1
+
+        &:focus-visible
+            border-radius: 999px
+            outline: 2px solid var(--accent-color)
+            outline-offset: 4px
+
+    .speed,
+    .hide
+        font-size: 0.875rem
+        width: 52px
+
+.toggle
+    font-size: 0.875rem
+    margin-bottom: 12px
+    opacity: 0.8
+    text-decoration: underline
+
+    &:hover
+        color: var(--accent-color)
+        opacity: 1
+
+    &:focus-visible
+        outline: 2px solid var(--accent-color)
+        outline-offset: 2px

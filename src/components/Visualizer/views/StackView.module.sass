@@ -1,0 +1,60 @@
+.container
+    align-items: center
+    display: flex
+    gap: 24px
+    justify-content: center
+    margin-bottom: 16px
+
+    @media (max-width: 768px)
+        flex-direction: column
+        gap: 12px
+
+.input
+    flex-grow: 1
+    max-width: 440px
+    min-width: 0
+    width: 100%
+
+.stackWrapper
+    align-items: center
+    display: flex
+    flex-direction: column
+    flex-shrink: 0
+    gap: 4px
+
+// a glass, open at the top
+.stack
+    --item: 36px
+    border: 2px solid var(--accent-color)
+    border-radius: 0 0 16px 16px
+    border-top: none
+    display: flex
+    flex-direction: column-reverse
+    gap: 4px
+    height: calc(var(--depth) * (var(--item) + 4px) + 12px)
+    padding: 6px
+    width: 88px
+
+.item
+    align-items: center
+    animation: drop-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1)
+    background-color: var(--button-background-color)
+    border: 1px solid var(--button-border-color)
+    border-radius: 10px
+    color: var(--button-text-color)
+    display: flex
+    flex-shrink: 0
+    height: var(--item)
+    justify-content: center
+
+.label
+    font-size: 0.875rem
+
+@keyframes drop-in
+    from
+        opacity: 0
+        transform: translateY(-40px)
+
+@media (prefers-reduced-motion: reduce)
+    .item
+        animation: none

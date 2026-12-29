@@ -5,6 +5,8 @@ import { Language, useLanguage } from '@components/Language/LanguageProvider'
 
 import Code from '@components/Code/Code'
 import CopyButton from '@components/CopyButton/CopyButton'
+import Visualizer from '@components/Visualizer/Visualizer'
+import { Visualization } from '@/visualizations/types'
 
 import SvgPython from '@icons/Python'
 import SvgJavascript from '@/icons/Javascript'
@@ -15,6 +17,7 @@ import SvgRuby from '@/icons/Ruby'
 
 interface TabsProps {
     title: string
+    visualization?: Visualization
     children: ReactNode
 }
 
@@ -32,7 +35,7 @@ const LANGUAGE_ICONS = {
     lua: SvgLua
 }
 
-export default function Tabs({ title, children }: TabsProps) {
+export default function Tabs({ title, visualization, children }: TabsProps) {
     const { selectedLanguage, setSelectedLanguage } = useLanguage()
     const tabs = Children.toArray(children) as ReactElement<TabProps>[]
     const activeIndex = tabs.findIndex(
@@ -74,6 +77,7 @@ export default function Tabs({ title, children }: TabsProps) {
     return (
         <div role="tablist" className={styles.container}>
             <h3>{title}</h3>
+            {visualization && <Visualizer visualization={visualization} />}
             <div className={styles.buttonContainer}>
                 <div role="tablist" className={styles.tabButtonContainer}>
                     {renderTabButtons()}

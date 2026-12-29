@@ -1,0 +1,79 @@
+.wrapper
+    container-type: inline-size
+    width: 100%
+
+.array
+    --gap: 6px
+    --cell: min(56px, calc((100cqw - 12px - (var(--count) - 1) * var(--gap)) / var(--count)))
+    --step: calc(var(--cell) + var(--gap))
+    margin: 0 auto
+    padding-top: 6px
+    position: relative
+    width: calc(var(--count) * var(--step) - var(--gap))
+
+.cells
+    display: flex
+    gap: var(--gap)
+    position: relative
+
+.cell
+    align-items: center
+    background-color: var(--button-background-color)
+    border: 1px solid var(--button-border-color)
+    border-radius: 12px
+    color: var(--button-text-color)
+    display: flex
+    flex-shrink: 0
+    font-size: clamp(0.875rem, 4cqw, 1.25rem)
+    height: var(--cell)
+    justify-content: center
+    transition: background-color 300ms, border-color 300ms, transform 300ms
+    width: var(--cell)
+
+.active
+    border-color: var(--accent-color)
+
+.found
+    background-color: var(--color-green)
+    border-color: var(--color-green)
+    color: #0b2414
+    transform: translateY(-2px)
+
+.empty
+    background-color: transparent
+    border-style: dashed
+
+.window
+    background-color: var(--visualizer-window-color)
+    border: 2px solid var(--accent-color)
+    border-radius: 16px
+    height: calc(var(--cell) + 12px)
+    left: -6px
+    position: absolute
+    top: 0
+    transform: translateX(calc(var(--start) * var(--step)))
+    transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1), width 350ms cubic-bezier(0.2, 0.8, 0.2, 1)
+    width: calc(var(--size) * var(--step) - var(--gap) + 12px)
+
+// room for every label to stack, so the player never changes height
+.pointers
+    height: calc(var(--rows) * 22px + 8px)
+    margin-top: 10px
+    position: relative
+
+.pointer
+    color: var(--accent-color)
+    display: flex
+    font-size: clamp(0.65rem, 3cqw, 0.875rem)
+    font-weight: 600
+    justify-content: center
+    line-height: 20px
+    position: absolute
+    transform: translate(calc(var(--index) * var(--step)), calc(var(--row) * 22px))
+    transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1)
+    white-space: nowrap
+    width: var(--cell)
+
+@media (prefers-reduced-motion: reduce)
+    .cell, .window, .pointer
+        transition: none

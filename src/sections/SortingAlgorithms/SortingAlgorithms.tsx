@@ -2,6 +2,24 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import { bucketSort } from '@/visualizations/bucketSort'
+import {
+    bogoSort,
+    bubbleSort,
+    countingSort,
+    cubeSort,
+    heapSort,
+    insertionSort,
+    mergeSort,
+    pancakeSort,
+    quickSort,
+    radixSort,
+    selectionSort,
+    shellSort,
+    sleepSort,
+    timSort
+} from '@/visualizations/sorting'
+
 import BogoSortPY from '@code/python/sorting_algorithms/bogo_sort.py?raw'
 import BubbleSortPY from '@code/python/sorting_algorithms/bubble_sort.py?raw'
 import BucketSortPY from '@code/python/sorting_algorithms/bucket_sort.py?raw'
@@ -103,7 +121,7 @@ export default function Stack() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Sorting Algorithms</h2>
             <section id="sort-bubble">
-                <Tabs title="bubble sort">
+                <Tabs title="bubble sort" visualization={bubbleSort}>
                     <Tabs.Tab code={BubbleSortPY} language="python" />
                     <Tabs.Tab code={BubbleSortJS} language="javascript" />
                     <Tabs.Tab code={BubbleSortJAVA} language="java" />
@@ -113,7 +131,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-selection">
-                <Tabs title="selection sort">
+                <Tabs title="selection sort" visualization={selectionSort}>
                     <Tabs.Tab code={SelectionSortPY} language="python" />
                     <Tabs.Tab code={SelectionSortJS} language="javascript" />
                     <Tabs.Tab code={SelectionSortJAVA} language="java" />
@@ -123,7 +141,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-insertion">
-                <Tabs title="insertion sort">
+                <Tabs title="insertion sort" visualization={insertionSort}>
                     <Tabs.Tab code={InsertionSortPY} language="python" />
                     <Tabs.Tab code={InsertionSortJS} language="javascript" />
                     <Tabs.Tab code={InsertionSortJAVA} language="java" />
@@ -133,7 +151,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-shell">
-                <Tabs title="shell sort">
+                <Tabs title="shell sort" visualization={shellSort}>
                     <Tabs.Tab code={ShellSortPY} language="python" />
                     <Tabs.Tab code={ShellSortJS} language="javascript" />
                     <Tabs.Tab code={ShellSortJAVA} language="java" />
@@ -143,7 +161,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-merge">
-                <Tabs title="merge sort">
+                <Tabs title="merge sort" visualization={mergeSort}>
                     <Tabs.Tab code={MergeSortPY} language="python" />
                     <Tabs.Tab code={MergeSortJS} language="javascript" />
                     <Tabs.Tab code={MergeSortJAVA} language="java" />
@@ -153,7 +171,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-quick">
-                <Tabs title="quick sort">
+                <Tabs title="quick sort" visualization={quickSort}>
                     <Tabs.Tab code={QuickSortPY} language="python" />
                     <Tabs.Tab code={QuickSortJS} language="javascript" />
                     <Tabs.Tab code={QuickSortJAVA} language="java" />
@@ -163,7 +181,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-tim">
-                <Tabs title="timsort">
+                <Tabs title="timsort" visualization={timSort}>
                     <Tabs.Tab code={TimSortPY} language="python" />
                     <Tabs.Tab code={TimSortJS} language="javascript" />
                     <Tabs.Tab code={TimSortJAVA} language="java" />
@@ -173,7 +191,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-heap">
-                <Tabs title="heap sort">
+                <Tabs title="heap sort" visualization={heapSort}>
                     <Tabs.Tab code={HeapSortPY} language="python" />
                     <Tabs.Tab code={HeapSortJS} language="javascript" />
                     <Tabs.Tab code={HeapSortJAVA} language="java" />
@@ -183,7 +201,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-counting">
-                <Tabs title="counting sort">
+                <Tabs title="counting sort" visualization={countingSort}>
                     <Tabs.Tab code={CountingSortPY} language="python" />
                     <Tabs.Tab code={CountingSortJS} language="javascript" />
                     <Tabs.Tab code={CountingSortJAVA} language="java" />
@@ -193,7 +211,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-bucket">
-                <Tabs title="bucket sort">
+                <Tabs title="bucket sort" visualization={bucketSort}>
                     <Tabs.Tab code={BucketSortPY} language="python" />
                     <Tabs.Tab code={BucketSortJS} language="javascript" />
                     <Tabs.Tab code={BucketSortJAVA} language="java" />
@@ -203,7 +221,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-radix">
-                <Tabs title="radix sort">
+                <Tabs title="radix sort" visualization={radixSort}>
                     <Tabs.Tab code={RadixSortPY} language="python" />
                     <Tabs.Tab code={RadixSortJS} language="javascript" />
                     <Tabs.Tab code={RadixSortJAVA} language="java" />
@@ -213,7 +231,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-cube">
-                <Tabs title="cubesort">
+                <Tabs title="cubesort" visualization={cubeSort}>
                     <Tabs.Tab code={CubeSortPY} language="python" />
                     <Tabs.Tab code={CubeSortJS} language="javascript" />
                     <Tabs.Tab code={CubeSortJAVA} language="java" />
@@ -223,7 +241,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-bogo">
-                <Tabs title="bogo sort">
+                <Tabs title="bogo sort" visualization={bogoSort}>
                     <Tabs.Tab code={BogoSortPY} language="python" />
                     <Tabs.Tab code={BogoSortJS} language="javascript" />
                     <Tabs.Tab code={BogoSortJAVA} language="java" />
@@ -233,7 +251,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-pancake">
-                <Tabs title="pancake sort">
+                <Tabs title="pancake sort" visualization={pancakeSort}>
                     <Tabs.Tab code={PancakeSortPY} language="python" />
                     <Tabs.Tab code={PancakeSortJS} language="javascript" />
                     <Tabs.Tab code={PancakeSortJAVA} language="java" />
@@ -243,7 +261,7 @@ export default function Stack() {
                 </Tabs>
             </section>
             <section id="sort-sleep">
-                <Tabs title="sleep sort">
+                <Tabs title="sleep sort" visualization={sleepSort}>
                     <Tabs.Tab code={SleepSortPY} language="python" />
                     <Tabs.Tab code={SleepSortJS} language="javascript" />
                     <Tabs.Tab code={SleepSortJAVA} language="java" />

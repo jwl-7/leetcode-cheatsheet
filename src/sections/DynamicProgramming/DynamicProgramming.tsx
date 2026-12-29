@@ -2,6 +2,8 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import { bottomUp, kadane, topDown } from '@/visualizations/dynamicProgramming'
+
 import TopDownPY from '@code/python/dynamic_programming/top_down.py?raw'
 import BottomUpPY from '@code/python/dynamic_programming/bottom_up.py?raw'
 import KadanePY from '@code/python/dynamic_programming/kadane.py?raw'
@@ -31,7 +33,7 @@ export default function DynamicProgramming() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Dynamic Programming</h2>
             <section id="dp-top-down">
-                <Tabs title="DP top-down">
+                <Tabs title="DP top-down" visualization={topDown}>
                     <Tabs.Tab code={TopDownPY} language="python" />
                     <Tabs.Tab code={TopDownJS} language="javascript" />
                     <Tabs.Tab code={TopDownJAVA} language="java" />
@@ -41,7 +43,7 @@ export default function DynamicProgramming() {
                 </Tabs>
             </section>
             <section id="dp-bottom-up">
-                <Tabs title="DP bottom-up">
+                <Tabs title="DP bottom-up" visualization={bottomUp}>
                     <Tabs.Tab code={BottomUpPY} language="python" />
                     <Tabs.Tab code={BottomUpJS} language="javascript" />
                     <Tabs.Tab code={BottomUpJAVA} language="java" />
@@ -51,7 +53,7 @@ export default function DynamicProgramming() {
                 </Tabs>
             </section>
             <section id="dp-kadane">
-                <Tabs title="Kadane (max-sum subarray)">
+                <Tabs title="Kadane (max-sum subarray)" visualization={kadane}>
                     <Tabs.Tab code={KadanePY} language="python" />
                     <Tabs.Tab code={KadaneJS} language="javascript" />
                     <Tabs.Tab code={KadaneJAVA} language="java" />

@@ -2,6 +2,8 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import { hashMapSlidingWindow, numberOfSubarrays } from '@/visualizations/hashMap'
+
 import FindNumberOfSubarraysPY from '@code/python/hash_map/find_number_of_subarrays.py?raw'
 import SlidingWindowPY from '@code/python/hash_map/sliding_window.py?raw'
 
@@ -25,7 +27,7 @@ export default function HashMap() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Hash Map</h2>
             <section id="hashmap-find-number-of-subarrays">
-                <Tabs title="find number of subarrays that fit an exact criteria">
+                <Tabs title="find number of subarrays that fit an exact criteria" visualization={numberOfSubarrays}>
                     <Tabs.Tab code={FindNumberOfSubarraysPY} language="python" />
                     <Tabs.Tab code={FindNumberOfSubarraysJS} language="javascript" />
                     <Tabs.Tab code={FindNumberOfSubarraysJAVA} language="java" />
@@ -35,7 +37,7 @@ export default function HashMap() {
                 </Tabs>
             </section>
             <section id="hashmap-sliding-window">
-                <Tabs title="sliding window">
+                <Tabs title="sliding window" visualization={hashMapSlidingWindow}>
                     <Tabs.Tab code={SlidingWindowPY} language="python" />
                     <Tabs.Tab code={SlidingWindowJS} language="javascript" />
                     <Tabs.Tab code={SlidingWindowJAVA} language="java" />

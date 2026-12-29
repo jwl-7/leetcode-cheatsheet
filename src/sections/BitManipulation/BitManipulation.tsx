@@ -2,6 +2,19 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import {
+    checkPowerOfTwo,
+    clearKthBit,
+    countSetBits,
+    dividePowerOfTwo,
+    getRightmostBit,
+    multiplyPowerOfTwo,
+    setKthBit,
+    swapVariables,
+    testKthBit,
+    toggleKthBit
+} from '@/visualizations/bits'
+
 import TestKthBitPY from '@code/python/bit_manipulation/test_kth_bit.py?raw'
 import SetKthBitPY from '@code/python/bit_manipulation/set_kth_bit.py?raw'
 import ClearKthBitPY from '@code/python/bit_manipulation/clear_kth_bit.py?raw'
@@ -73,7 +86,7 @@ export default function BitManipulation() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Bit Manipulation</h2>
             <section id="bitmanipulation-test-kth-bit">
-                <Tabs title="test kth-bit">
+                <Tabs title="test kth-bit" visualization={testKthBit}>
                     <Tabs.Tab code={TestKthBitPY} language="python" />
                     <Tabs.Tab code={TestKthBitJS} language="javascript" />
                     <Tabs.Tab code={TestKthBitJAVA} language="java" />
@@ -83,7 +96,7 @@ export default function BitManipulation() {
                 </Tabs>
             </section>
             <section id="bitmanipulation-set-kth-bit">
-                <Tabs title="set kth bit">
+                <Tabs title="set kth bit" visualization={setKthBit}>
                     <Tabs.Tab code={SetKthBitPY} language="python" />
                     <Tabs.Tab code={SetKthBitJS} language="javascript" />
                     <Tabs.Tab code={SetKthBitJAVA} language="java" />
@@ -93,7 +106,7 @@ export default function BitManipulation() {
                 </Tabs>
             </section>
             <section id="bitmanipulation-clear-kth-bit">
-                <Tabs title="clear kth bit">
+                <Tabs title="clear kth bit" visualization={clearKthBit}>
                     <Tabs.Tab code={ClearKthBitPY} language="python" />
                     <Tabs.Tab code={ClearKthBitJS} language="javascript" />
                     <Tabs.Tab code={ClearKthBitJAVA} language="java" />
@@ -103,7 +116,7 @@ export default function BitManipulation() {
                 </Tabs>
             </section>
             <section id="bitmanipulation-toggle-kth-bit">
-                <Tabs title="toggle kth bit">
+                <Tabs title="toggle kth bit" visualization={toggleKthBit}>
                     <Tabs.Tab code={ToggleKthBitPY} language="python" />
                     <Tabs.Tab code={ToggleKthBitJS} language="javascript" />
                     <Tabs.Tab code={ToggleKthBitJAVA} language="java" />
@@ -113,7 +126,7 @@ export default function BitManipulation() {
                 </Tabs>
             </section>
             <section id="bitmanipulation-get-rightmost-bit">
-                <Tabs title="get rightmost bit">
+                <Tabs title="get rightmost bit" visualization={getRightmostBit}>
                     <Tabs.Tab code={GetRightmostBitPY} language="python" />
                     <Tabs.Tab code={GetRightmostBitJS} language="javascript" />
                     <Tabs.Tab code={GetRightmostBitJAVA} language="java" />
@@ -123,7 +136,7 @@ export default function BitManipulation() {
                 </Tabs>
             </section>
             <section id="bitmanipulation-count-set-bits">
-                <Tabs title="count set bits">
+                <Tabs title="count set bits" visualization={countSetBits}>
                     <Tabs.Tab code={CountSetBitsPY} language="python" />
                     <Tabs.Tab code={CountSetBitsJS} language="javascript" />
                     <Tabs.Tab code={CountSetBitsJAVA} language="java" />
@@ -133,7 +146,7 @@ export default function BitManipulation() {
                 </Tabs>
             </section>
             <section id="bitmanipulation-multiply-power-of-two">
-                <Tabs title="multiply by 2^k">
+                <Tabs title="multiply by 2^k" visualization={multiplyPowerOfTwo}>
                     <Tabs.Tab code={MultiplyByPowerOfTwoPY} language="python" />
                     <Tabs.Tab code={MultiplyByPowerOfTwoJS} language="javascript" />
                     <Tabs.Tab code={MultiplyByPowerOfTwoJAVA} language="java" />
@@ -143,7 +156,7 @@ export default function BitManipulation() {
                 </Tabs>
             </section>
             <section id="bitmanipulation-divide-power-of-two">
-                <Tabs title="divide by 2^k">
+                <Tabs title="divide by 2^k" visualization={dividePowerOfTwo}>
                     <Tabs.Tab code={DivideByPowerOfTwoPY} language="python" />
                     <Tabs.Tab code={DivideByPowerOfTwoJS} language="javascript" />
                     <Tabs.Tab code={DivideByPowerOfTwoJAVA} language="java" />
@@ -153,7 +166,7 @@ export default function BitManipulation() {
                 </Tabs>
             </section>
             <section id="bitmanipulation-check-power-of-two">
-                <Tabs title="check if number is power of 2">
+                <Tabs title="check if number is power of 2" visualization={checkPowerOfTwo}>
                     <Tabs.Tab code={CheckPowerOfTwoPY} language="python" />
                     <Tabs.Tab code={CheckPowerOfTwoJS} language="javascript" />
                     <Tabs.Tab code={CheckPowerOfTwoJAVA} language="java" />
@@ -163,7 +176,7 @@ export default function BitManipulation() {
                 </Tabs>
             </section>
             <section id="bitmanipulation-swap-variables">
-                <Tabs title="swap two variables">
+                <Tabs title="swap two variables" visualization={swapVariables}>
                     <Tabs.Tab code={SwapVariablesPY} language="python" />
                     <Tabs.Tab code={SwapVariablesJS} language="javascript" />
                     <Tabs.Tab code={SwapVariablesJAVA} language="java" />

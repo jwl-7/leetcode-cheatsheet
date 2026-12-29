@@ -2,6 +2,17 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import {
+    bellmanFord,
+    dijkstra,
+    graphBfs,
+    graphDfsIterative,
+    graphDfsRecursive,
+    kahn,
+    kruskal,
+    prim
+} from '@/visualizations/graph'
+
 import DFSrecursivePY from '@code/python/graph/dfs_recursive.py?raw'
 import DFSiterativePY from '@code/python/graph/dfs_iterative.py?raw'
 import BFSPY from '@code/python/graph/bfs.py?raw'
@@ -61,7 +72,7 @@ export default function Graph() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Graph</h2>
             <section id="graph-dfs-recursive">
-                <Tabs title="DFS (recursive)">
+                <Tabs title="DFS (recursive)" visualization={graphDfsRecursive}>
                     <Tabs.Tab code={DFSrecursivePY} language="python" />
                     <Tabs.Tab code={DFSrecursiveJS} language="javascript" />
                     <Tabs.Tab code={DFSrecursiveJAVA} language="java" />
@@ -71,7 +82,7 @@ export default function Graph() {
                 </Tabs>
             </section>
             <section id="graph-dfs-iterative">
-                <Tabs title="DFS (iterative)">
+                <Tabs title="DFS (iterative)" visualization={graphDfsIterative}>
                     <Tabs.Tab code={DFSiterativePY} language="python" />
                     <Tabs.Tab code={DFSiterativeJS} language="javascript" />
                     <Tabs.Tab code={DFSiterativeJAVA} language="java" />
@@ -81,7 +92,7 @@ export default function Graph() {
                 </Tabs>
             </section>
             <section id="graph-bfs">
-                <Tabs title="BFS">
+                <Tabs title="BFS" visualization={graphBfs}>
                     <Tabs.Tab code={BFSPY} language="python" />
                     <Tabs.Tab code={BFSJS} language="javascript" />
                     <Tabs.Tab code={BFSJAVA} language="java" />
@@ -91,7 +102,7 @@ export default function Graph() {
                 </Tabs>
             </section>
             <section id="graph-dijkstra">
-                <Tabs title="Dijkstra (shortest path)">
+                <Tabs title="Dijkstra (shortest path)" visualization={dijkstra}>
                     <Tabs.Tab code={DijkstraPY} language="python" />
                     <Tabs.Tab code={DijkstraJS} language="javascript" />
                     <Tabs.Tab code={DijkstraJAVA} language="java" />
@@ -101,7 +112,7 @@ export default function Graph() {
                 </Tabs>
             </section>
             <section id="graph-bellman-ford">
-                <Tabs title="Bellman-Ford (shortest path)">
+                <Tabs title="Bellman-Ford (shortest path)" visualization={bellmanFord}>
                     <Tabs.Tab code={BellmanFordPY} language="python" />
                     <Tabs.Tab code={BellmanFordJS} language="javascript" />
                     <Tabs.Tab code={BellmanFordJAVA} language="java" />
@@ -111,7 +122,7 @@ export default function Graph() {
                 </Tabs>
             </section>
             <section id="graph-kahn">
-                <Tabs title="Kahn (topological sort)">
+                <Tabs title="Kahn (topological sort)" visualization={kahn}>
                     <Tabs.Tab code={KahnPY} language="python" />
                     <Tabs.Tab code={KahnJS} language="javascript" />
                     <Tabs.Tab code={KahnJAVA} language="java" />
@@ -121,7 +132,7 @@ export default function Graph() {
                 </Tabs>
             </section>
             <section id="graph-kruskal">
-                <Tabs title="Kruskal (mst)">
+                <Tabs title="Kruskal (mst)" visualization={kruskal}>
                     <Tabs.Tab code={KruskalPY} language="python" />
                     <Tabs.Tab code={KruskalJS} language="javascript" />
                     <Tabs.Tab code={KruskalJAVA} language="java" />
@@ -131,7 +142,7 @@ export default function Graph() {
                 </Tabs>
             </section>
             <section id="graph-prim">
-                <Tabs title="Prim (mst)">
+                <Tabs title="Prim (mst)" visualization={prim}>
                     <Tabs.Tab code={PrimPY} language="python" />
                     <Tabs.Tab code={PrimJS} language="javascript" />
                     <Tabs.Tab code={PrimJAVA} language="java" />

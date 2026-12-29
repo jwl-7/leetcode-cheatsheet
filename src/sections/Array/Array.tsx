@@ -2,6 +2,14 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import {
+    prefixSum,
+    slidingWindow,
+    stringBuilding,
+    twoPointersOneInput,
+    twoPointersTwoInputs
+} from '@/visualizations/array'
+
 import TwoPointersOneInputPY from '@code/python/array/two_pointers_one_input.py?raw'
 import TwoPointersTwoInputsPY from '@code/python/array/two_pointers_two_inputs.py?raw'
 import SlidingWindowPY from '@code/python/array/sliding_window.py?raw'
@@ -43,7 +51,7 @@ export default function Array() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Array</h2>
             <section id="array-two-pointers-one-input">
-                <Tabs title="two pointers: one input, opposite ends">
+                <Tabs title="two pointers: one input, opposite ends" visualization={twoPointersOneInput}>
                     <Tabs.Tab code={TwoPointersOneInputPY} language="python" />
                     <Tabs.Tab code={TwoPointersOneInputJS} language="javascript" />
                     <Tabs.Tab code={TwoPointersOneInputJAVA} language="java" />
@@ -53,7 +61,7 @@ export default function Array() {
                 </Tabs>
             </section>
             <section id="array-two-pointers-two-inputs">
-                <Tabs title="two pointers: two inputs, exhaust both">
+                <Tabs title="two pointers: two inputs, exhaust both" visualization={twoPointersTwoInputs}>
                     <Tabs.Tab code={TwoPointersTwoInputsPY} language="python" />
                     <Tabs.Tab code={TwoPointersTwoInputsJS} language="javascript" />
                     <Tabs.Tab code={TwoPointersTwoInputsJAVA} language="java" />
@@ -63,7 +71,7 @@ export default function Array() {
                 </Tabs>
             </section>
             <section id="array-sliding-window">
-                <Tabs title="sliding window">
+                <Tabs title="sliding window" visualization={slidingWindow}>
                     <Tabs.Tab code={SlidingWindowPY} language="python" />
                     <Tabs.Tab code={SlidingWindowJS} language="javascript" />
                     <Tabs.Tab code={SlidingWindowJAVA} language="java" />
@@ -73,7 +81,7 @@ export default function Array() {
                 </Tabs>
             </section>
             <section id="array-prefix-sum">
-                <Tabs title="prefix sum">
+                <Tabs title="prefix sum" visualization={prefixSum}>
                     <Tabs.Tab code={PrefixSumPY} language="python" />
                     <Tabs.Tab code={PrefixSumJS} language="javascript" />
                     <Tabs.Tab code={PrefixSumJAVA} language="java" />
@@ -83,7 +91,7 @@ export default function Array() {
                 </Tabs>
             </section>
             <section id="array-string-building">
-                <Tabs title="efficient string building">
+                <Tabs title="efficient string building" visualization={stringBuilding}>
                     <Tabs.Tab code={StringBuildingPY} language="python" />
                     <Tabs.Tab code={StringBuildingJS} language="javascript" />
                     <Tabs.Tab code={StringBuildingJAVA} language="java" />

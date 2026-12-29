@@ -1,0 +1,60 @@
+.list
+    display: block
+    margin: 0 auto
+    // arrows that skip a node reach just past the top
+    overflow: visible
+    width: 100%
+
+    text
+        dominant-baseline: central
+        font-size: 16px
+        text-anchor: middle
+
+.null, .node
+    transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1)
+
+.null
+    fill: var(--text-color)
+    opacity: 0.6
+
+.node
+    rect
+        fill: var(--button-background-color)
+        stroke: var(--button-border-color)
+        transition: fill 300ms, stroke 300ms
+
+    text
+        fill: var(--button-text-color)
+
+.active rect
+    stroke: var(--accent-color)
+    stroke-width: 2
+
+.found
+    rect
+        fill: var(--color-green)
+        stroke: var(--color-green)
+
+    text
+        fill: #0b2414
+
+.link
+    transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1)
+
+    path[marker-end]
+        fill: none
+        stroke: var(--text-color)
+        stroke-width: 2
+
+.head
+    fill: var(--text-color)
+
+.list .pointer
+    fill: var(--accent-color)
+    font-size: 14px
+    font-weight: 600
+    transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1)
+
+@media (prefers-reduced-motion: reduce)
+    .link, .node, .null, .list .pointer
+        transition: none

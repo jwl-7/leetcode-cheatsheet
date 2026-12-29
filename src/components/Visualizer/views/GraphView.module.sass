@@ -1,0 +1,66 @@
+.container
+    margin-bottom: 12px
+
+.graph
+    display: block
+    margin: 0 auto 12px
+    width: 100%
+
+    text
+        dominant-baseline: central
+        font-size: 15px
+        text-anchor: middle
+
+.edge
+    line
+        stroke: var(--text-color)
+        stroke-opacity: 0.45
+        stroke-width: 2
+        transition: stroke 300ms, stroke-opacity 300ms
+
+    text
+        fill: var(--text-color)
+        font-size: 13px
+
+.walked line
+    stroke: var(--color-green)
+    stroke-opacity: 1
+
+.activeEdge line
+    stroke: var(--accent-color)
+    stroke-opacity: 1
+    stroke-width: 4
+
+.head
+    fill: var(--text-color)
+
+.node
+    circle
+        fill: var(--button-background-color)
+        stroke: var(--button-border-color)
+        stroke-width: 1.5
+        transition: fill 300ms, stroke 300ms, stroke-width 300ms
+
+    text
+        fill: var(--button-text-color)
+
+.waiting circle
+    fill: var(--visualizer-window-color)
+    stroke: var(--accent-color)
+
+.visited
+    circle
+        fill: var(--color-green)
+        stroke: var(--color-green)
+
+    text
+        fill: #0b2414
+
+.node .note
+    fill: var(--accent-color)
+    font-size: 14px
+    font-weight: 600
+
+.active circle
+    stroke: var(--accent-color)
+    stroke-width: 4

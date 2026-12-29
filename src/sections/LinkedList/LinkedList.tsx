@@ -2,6 +2,8 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import { fastAndSlowPointer, reverseLinkedList } from '@/visualizations/linkedList'
+
 import FastAndSlowPointerPY from '@code/python/linked_list/fast_and_slow_pointer.py?raw'
 import ReverseLinkedListPY from '@code/python/linked_list/reverse_linked_list.py?raw'
 
@@ -25,7 +27,7 @@ export default function LinkedList() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Linked List</h2>
             <section id="linkedlist-fast-and-slow-pointer">
-                <Tabs title="fast and slow pointer">
+                <Tabs title="fast and slow pointer" visualization={fastAndSlowPointer}>
                     <Tabs.Tab code={FastAndSlowPointerPY} language="python" />
                     <Tabs.Tab code={FastAndSlowPointerJS} language="javascript" />
                     <Tabs.Tab code={FastAndSlowPointerJAVA} language="java" />
@@ -35,7 +37,7 @@ export default function LinkedList() {
                 </Tabs>
             </section>
             <section id="linkedlist-reverse">
-                <Tabs title="reverse linked list">
+                <Tabs title="reverse linked list" visualization={reverseLinkedList}>
                     <Tabs.Tab code={ReverseLinkedListPY} language="python" />
                     <Tabs.Tab code={ReverseLinkedListJS} language="javascript" />
                     <Tabs.Tab code={ReverseLinkedListJAVA} language="java" />

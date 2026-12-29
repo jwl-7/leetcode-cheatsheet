@@ -15,12 +15,14 @@ Single-page cheatsheet of algorithm templates. React 19, TypeScript, Vite, Sass 
 
 - `src/code/<language>/<topic>/<name>.<ext>`: the snippets, imported as raw text. Every language has the same files.
 - `src/sections/<Topic>/<Topic>.tsx`: shows a topic's snippets, one `<Tabs>` per snippet with a `<Tabs.Tab>` per language
+- `src/visualizations/<topic>.tsx`: the animation above each snippet, the same one for every language
 - `src/components/<Name>/<Name>.tsx` with `<Name>.module.sass` beside it
 - `src/styles`: global Sass. Theme variables are in `themes.sass`, colors in `colors.sass`.
 
 ## Adding things
 
-- **Snippet:** add the file for every language, a `<section id>` with `<Tabs>` in the topic's section, and a link in `SidebarLinks.tsx`.
+- **Snippet:** add the file for every language, a `<section id>` with `<Tabs>` in the topic's section, and a link in `SidebarLinks.tsx`. Give it an animation too.
+- **Animation:** export a `Visualization` from `src/visualizations` and pass it to `<Tabs visualization>`. It builds every step up front as plain data for one of the views in `src/components/Visualizer/views`. Follow the snippet, stay around 30 steps at most, and keep captions under 60 characters or so, since the player must not change height between steps on a phone.
 - **Language:** add its files under `src/code`, then update `Tabs.tsx` (icon), `Code.tsx` (highlight.js), `LanguageProvider.tsx` (type), and every section. A language missing from a `<Tabs>` breaks the page when it's selected.
 - **Link preview image:** the source is `scripts/og-image.html`, its header says how to export it.
 

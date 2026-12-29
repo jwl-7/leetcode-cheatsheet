@@ -2,6 +2,8 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import { backtracking } from '@/visualizations/backtracking'
+
 import BacktrackingPY from '@code/python/backtracking/backtracking.py?raw'
 import BacktrackingJS from '@code/javascript/backtracking/backtracking.js?raw'
 import BacktrackingJAVA from '@code/java/backtracking/backtracking.java?raw'
@@ -14,7 +16,7 @@ export default function Backtracking() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Backtracking</h2>
             <section id="backtracking-backtracking">
-                <Tabs title="backtracking">
+                <Tabs title="backtracking" visualization={backtracking}>
                     <Tabs.Tab code={BacktrackingPY} language="python" />
                     <Tabs.Tab code={BacktrackingJS} language="javascript" />
                     <Tabs.Tab code={BacktrackingJAVA} language="java" />

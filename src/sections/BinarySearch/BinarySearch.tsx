@@ -2,6 +2,14 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import {
+    binarySearch,
+    greedyMaximum,
+    greedyMinimum,
+    leftInsertion,
+    rightInsertion
+} from '@/visualizations/binarySearch'
+
 import BinarySearchPY from '@code/python/binary_search/binary_search.py?raw'
 import DuplicateElementsLeftInsertionPY from '@code/python/binary_search/duplicate_elements_left_insertion.py?raw'
 import DuplicateElementsRightInsertionPY from '@code/python/binary_search/duplicate_elements_right_insertion.py?raw'
@@ -43,7 +51,7 @@ export default function BinarySearch() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Binary Search</h2>
             <section id="binarysearch-binary-search">
-                <Tabs title="binary search">
+                <Tabs title="binary search" visualization={binarySearch}>
                     <Tabs.Tab code={BinarySearchPY} language="python" />
                     <Tabs.Tab code={BinarySearchJS} language="javascript" />
                     <Tabs.Tab code={BinarySearchJAVA} language="java" />
@@ -53,7 +61,7 @@ export default function BinarySearch() {
                 </Tabs>
             </section>
             <section id="binarysearch-duplicate-elements-left-insertion">
-                <Tabs title="duplicate elements, left-most insertion point">
+                <Tabs title="duplicate elements, left-most insertion point" visualization={leftInsertion}>
                     <Tabs.Tab code={DuplicateElementsLeftInsertionPY} language="python" />
                     <Tabs.Tab code={DuplicateElementsLeftInsertionJS} language="javascript" />
                     <Tabs.Tab code={DuplicateElementsLeftInsertionJAVA} language="java" />
@@ -63,7 +71,7 @@ export default function BinarySearch() {
                 </Tabs>
             </section>
             <section id="binarysearch-duplicate-elements-right-insertion">
-                <Tabs title="duplicate elements, right-most insertion point">
+                <Tabs title="duplicate elements, right-most insertion point" visualization={rightInsertion}>
                     <Tabs.Tab code={DuplicateElementsRightInsertionPY} language="python" />
                     <Tabs.Tab code={DuplicateElementsRightInsertionJS} language="javascript" />
                     <Tabs.Tab code={DuplicateElementsRightInsertionJAVA} language="java" />
@@ -73,7 +81,7 @@ export default function BinarySearch() {
                 </Tabs>
             </section>
             <section id="binarysearch-greedy-minimum">
-                <Tabs title="greedy (minimum)">
+                <Tabs title="greedy (minimum)" visualization={greedyMinimum}>
                     <Tabs.Tab code={GreedyMinimumPY} language="python" />
                     <Tabs.Tab code={GreedyMinimumJS} language="javascript" />
                     <Tabs.Tab code={GreedyMinimumJAVA} language="java" />
@@ -83,7 +91,7 @@ export default function BinarySearch() {
                 </Tabs>
             </section>
             <section id="binarysearch-greedy-maximum">
-                <Tabs title="greedy (maximum)">
+                <Tabs title="greedy (maximum)" visualization={greedyMaximum}>
                     <Tabs.Tab code={GreedyMaximumPY} language="python" />
                     <Tabs.Tab code={GreedyMaximumJS} language="javascript" />
                     <Tabs.Tab code={GreedyMaximumJAVA} language="java" />

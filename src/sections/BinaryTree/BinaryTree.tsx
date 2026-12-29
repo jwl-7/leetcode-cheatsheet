@@ -2,6 +2,8 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import { treeBfs, treeDfsIterative, treeDfsRecursive } from '@/visualizations/binaryTree'
+
 import DFSrecursivePY from '@code/python/binary_tree/dfs_recursive.py?raw'
 import DFSiterativePY from '@code/python/binary_tree/dfs_iterative.py?raw'
 import BFSPY from '@code/python/binary_tree/bfs.py?raw'
@@ -31,7 +33,7 @@ export default function BinaryTree() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Binary Tree</h2>
             <section id="tree-dfs-recursive">
-                <Tabs title="DFS (recursive)">
+                <Tabs title="DFS (recursive)" visualization={treeDfsRecursive}>
                     <Tabs.Tab code={DFSrecursivePY} language="python" />
                     <Tabs.Tab code={DFSrecursiveJS} language="javascript" />
                     <Tabs.Tab code={DFSrecursiveJAVA} language="java" />
@@ -41,7 +43,7 @@ export default function BinaryTree() {
                 </Tabs>
             </section>
             <section id="tree-dfs-iterative">
-                <Tabs title="DFS (iterative)">
+                <Tabs title="DFS (iterative)" visualization={treeDfsIterative}>
                     <Tabs.Tab code={DFSiterativePY} language="python" />
                     <Tabs.Tab code={DFSiterativeJS} language="javascript" />
                     <Tabs.Tab code={DFSiterativeJAVA} language="java" />
@@ -51,7 +53,7 @@ export default function BinaryTree() {
                 </Tabs>
             </section>
             <section id="tree-bfs">
-                <Tabs title="BFS">
+                <Tabs title="BFS" visualization={treeBfs}>
                     <Tabs.Tab code={BFSPY} language="python" />
                     <Tabs.Tab code={BFSJS} language="javascript" />
                     <Tabs.Tab code={BFSJAVA} language="java" />

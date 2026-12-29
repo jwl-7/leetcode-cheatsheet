@@ -1,0 +1,46 @@
+.wrapper
+    container-type: inline-size
+    margin-bottom: 16px
+
+.bars
+    --gap: 8px
+    --bar: min(56px, calc((100cqw - (var(--count) - 1) * var(--gap)) / var(--count)))
+    height: 170px
+    margin: 0 auto
+    position: relative
+    width: calc(var(--count) * (var(--bar) + var(--gap)) - var(--gap))
+
+.bar
+    align-items: flex-end
+    background: linear-gradient(var(--button-hover-color), var(--button-background-color))
+    border: 1px solid var(--button-border-color)
+    border-radius: 12px
+    bottom: 0
+    color: var(--button-text-color)
+    display: flex
+    height: calc(34px + var(--size) * 136px)
+    justify-content: center
+    padding-bottom: 6px
+    position: absolute
+    transform: translateX(calc(var(--index) * (var(--bar) + var(--gap))))
+    transition: transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 300ms, border-color 300ms, opacity 300ms
+    width: var(--bar)
+
+.sorted
+    background: var(--color-green)
+    border-color: var(--color-green)
+    color: #0b2414
+
+.active
+    background: var(--visualizer-window-color)
+    border-color: var(--accent-color)
+    box-shadow: 0 0 0 1px var(--accent-color)
+    color: var(--button-text-color)
+    z-index: 1
+
+.faded
+    opacity: 0.4
+
+@media (prefers-reduced-motion: reduce)
+    .bar
+        transition: none

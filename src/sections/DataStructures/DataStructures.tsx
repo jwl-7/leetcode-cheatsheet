@@ -2,6 +2,19 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import {
+    array,
+    binarySearchTree,
+    binaryTree,
+    doublyLinkedList,
+    graph,
+    hashMap,
+    linkedList,
+    trie,
+    unionFind,
+    unionFindOptimized
+} from '@/visualizations/dataStructures'
+
 import ArrayPY from '@code/python/data_structures/array.py?raw'
 import BinaryTreePY from '@code/python/data_structures/binary_tree.py?raw'
 import BinarySearchTreePY from '@code/python/data_structures/binary_search_tree.py?raw'
@@ -73,7 +86,7 @@ export default function DataStructures() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Data Structures</h2>
             <section id="ds-array">
-                <Tabs title="array">
+                <Tabs title="array" visualization={array}>
                     <Tabs.Tab code={ArrayPY} language="python" />
                     <Tabs.Tab code={ArrayJS} language="javascript" />
                     <Tabs.Tab code={ArrayJAVA} language="java" />
@@ -83,7 +96,7 @@ export default function DataStructures() {
                 </Tabs>
             </section>
             <section id="ds-hash-map">
-                <Tabs title="hash map">
+                <Tabs title="hash map" visualization={hashMap}>
                     <Tabs.Tab code={HashMapPY} language="python" />
                     <Tabs.Tab code={HashMapJS} language="javascript" />
                     <Tabs.Tab code={HashMapJAVA} language="java" />
@@ -93,7 +106,7 @@ export default function DataStructures() {
                 </Tabs>
             </section>
             <section id="ds-linked-list">
-                <Tabs title="linked list">
+                <Tabs title="linked list" visualization={linkedList}>
                     <Tabs.Tab code={LinkedListPY} language="python" />
                     <Tabs.Tab code={LinkedListJS} language="javascript" />
                     <Tabs.Tab code={LinkedListJAVA} language="java" />
@@ -103,7 +116,7 @@ export default function DataStructures() {
                 </Tabs>
             </section>
             <section id="ds-doubly-linked-list">
-                <Tabs title="doubly linked list">
+                <Tabs title="doubly linked list" visualization={doublyLinkedList}>
                     <Tabs.Tab code={DoublyLinkedListPY} language="python" />
                     <Tabs.Tab code={DoublyLinkedListJS} language="javascript" />
                     <Tabs.Tab code={DoublyLinkedListJAVA} language="java" />
@@ -113,7 +126,7 @@ export default function DataStructures() {
                 </Tabs>
             </section>
             <section id="ds-binary-tree">
-                <Tabs title="binary tree">
+                <Tabs title="binary tree" visualization={binaryTree}>
                     <Tabs.Tab code={BinaryTreePY} language="python" />
                     <Tabs.Tab code={BinaryTreeJS} language="javascript" />
                     <Tabs.Tab code={BinaryTreeJAVA} language="java" />
@@ -123,7 +136,7 @@ export default function DataStructures() {
                 </Tabs>
             </section>
             <section id="ds-binary-search-tree">
-                <Tabs title="binary search tree">
+                <Tabs title="binary search tree" visualization={binarySearchTree}>
                     <Tabs.Tab code={BinarySearchTreePY} language="python" />
                     <Tabs.Tab code={BinarySearchTreeJS} language="javascript" />
                     <Tabs.Tab code={BinarySearchTreeJAVA} language="java" />
@@ -133,7 +146,7 @@ export default function DataStructures() {
                 </Tabs>
             </section>
             <section id="ds-graph">
-                <Tabs title="graph">
+                <Tabs title="graph" visualization={graph}>
                     <Tabs.Tab code={GraphPY} language="python" />
                     <Tabs.Tab code={GraphJS} language="javascript" />
                     <Tabs.Tab code={GraphJAVA} language="java" />
@@ -143,7 +156,7 @@ export default function DataStructures() {
                 </Tabs>
             </section>
             <section id="ds-union-find">
-                <Tabs title="union find">
+                <Tabs title="union find" visualization={unionFind}>
                     <Tabs.Tab code={UnionFindPY} language="python" />
                     <Tabs.Tab code={UnionFindJS} language="javascript" />
                     <Tabs.Tab code={UnionFindJAVA} language="java" />
@@ -153,7 +166,7 @@ export default function DataStructures() {
                 </Tabs>
             </section>
             <section id="ds-union-find-optimized">
-                <Tabs title="union find optimized">
+                <Tabs title="union find optimized" visualization={unionFindOptimized}>
                     <Tabs.Tab code={UnionFindOptimizedPY} language="python" />
                     <Tabs.Tab code={UnionFindOptimizedJS} language="javascript" />
                     <Tabs.Tab code={UnionFindOptimizedJAVA} language="java" />
@@ -163,7 +176,7 @@ export default function DataStructures() {
                 </Tabs>
             </section>
             <section id="ds-trie">
-                <Tabs title="trie">
+                <Tabs title="trie" visualization={trie}>
                     <Tabs.Tab code={TriePY} language="python" />
                     <Tabs.Tab code={TrieJS} language="javascript" />
                     <Tabs.Tab code={TrieJAVA} language="java" />

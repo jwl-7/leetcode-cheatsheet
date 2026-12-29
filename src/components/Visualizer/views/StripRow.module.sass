@@ -1,0 +1,46 @@
+.strip
+    align-items: flex-start
+    display: flex
+    gap: 10px
+    min-height: 32px
+    padding-bottom: 4px
+
+.label
+    flex-shrink: 0
+    font-size: 0.875rem
+    line-height: 28px
+    min-width: 4em
+
+.content
+    display: grid
+
+.values
+    align-content: flex-start
+    display: flex
+    flex-wrap: wrap
+    gap: 4px
+    grid-area: 1 / 1
+
+// takes up the room without being seen
+.longest
+    visibility: hidden
+
+.value
+    animation: strip-in 250ms ease
+    background-color: var(--button-background-color)
+    border: 1px solid var(--button-border-color)
+    border-radius: 8px
+    color: var(--button-text-color)
+    font-size: 0.875rem
+    min-width: 28px
+    padding: 2px 6px
+    text-align: center
+
+@keyframes strip-in
+    from
+        opacity: 0
+        transform: scale(0.7)
+
+@media (prefers-reduced-motion: reduce)
+    .value
+        animation: none

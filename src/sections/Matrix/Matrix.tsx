@@ -2,6 +2,8 @@ import styles from '@sections/section.module.sass'
 
 import Tabs from '@components/Tabs/Tabs'
 
+import { createCopy, diagonals, rotateTranspose } from '@/visualizations/matrix'
+
 import CreateCopyPY from '@code/python/matrix/create_copy.py?raw'
 import DiagonalsPY from '@code/python/matrix/diagonals.py?raw'
 import RotateTransposePY from '@code/python/matrix/rotate_transpose.py?raw'
@@ -31,7 +33,7 @@ export default function Matrix() {
         <div className={styles.container}>
             <h2 className={styles.sectionHeader}>Matrix</h2>
             <section id="matrix-create-copy">
-                <Tabs title="create / copy">
+                <Tabs title="create / copy" visualization={createCopy}>
                     <Tabs.Tab code={CreateCopyPY} language="python" />
                     <Tabs.Tab code={CreateCopyJS} language="javascript" />
                     <Tabs.Tab code={CreateCopyJAVA} language="java" />
@@ -41,7 +43,7 @@ export default function Matrix() {
                 </Tabs>
             </section>
             <section id="matrix-diagonals">
-                <Tabs title="diagonals / anti-diagonals">
+                <Tabs title="diagonals / anti-diagonals" visualization={diagonals}>
                     <Tabs.Tab code={DiagonalsPY} language="python" />
                     <Tabs.Tab code={DiagonalsJS} language="javascript" />
                     <Tabs.Tab code={DiagonalsJAVA} language="java" />
@@ -51,7 +53,7 @@ export default function Matrix() {
                 </Tabs>
             </section>
             <section id="matrix-rotate-transpose">
-                <Tabs title="rotate / transpose">
+                <Tabs title="rotate / transpose" visualization={rotateTranspose}>
                     <Tabs.Tab code={RotateTransposePY} language="python" />
                     <Tabs.Tab code={RotateTransposeJS} language="javascript" />
                     <Tabs.Tab code={RotateTransposeJAVA} language="java" />
