@@ -7,7 +7,7 @@ import {
 } from 'react'
 
 // every language, in the order of the tabs
-export const LANGUAGES = ['python', 'javascript', 'java', 'cpp', 'ruby', 'lua'] as const
+export const LANGUAGES = ['python', 'javascript', 'typescript', 'java', 'cpp', 'csharp', 'go', 'rust', 'ruby', 'lua'] as const
 
 export type Language = typeof LANGUAGES[number]
 

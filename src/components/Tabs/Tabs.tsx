@@ -15,6 +15,10 @@ import SvgCpp from '@icons/Cpp'
 import SvgLua from '@icons/Lua'
 import SvgJava from '@/icons/Java'
 import SvgRuby from '@/icons/Ruby'
+import SvgTypescript from '@icons/Typescript'
+import SvgCsharp from '@icons/Csharp'
+import SvgGo from '@icons/Go'
+import SvgRust from '@icons/Rust'
 
 interface TabsProps {
     title: string
@@ -26,8 +30,12 @@ interface TabsProps {
 const LANGUAGE_ICONS: Record<Language, ComponentType> = {
     python: SvgPython,
     javascript: SvgJavascript,
+    typescript: SvgTypescript,
     java: SvgJava,
     cpp: SvgCpp,
+    csharp: SvgCsharp,
+    go: SvgGo,
+    rust: SvgRust,
     ruby: SvgRuby,
     lua: SvgLua
 }
