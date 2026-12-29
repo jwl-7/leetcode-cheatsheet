@@ -1,0 +1,41 @@
+# LeetCode Cheatsheet
+
+Single-page cheatsheet of algorithm templates. React 19, TypeScript, Vite, Sass modules. Hosted on GitHub Pages at https://jwl-7.github.io/leetcode-cheatsheet/.
+
+## Commands
+
+- `npm run dev`: dev server
+- `npm run build`: production build, does not typecheck. It writes to `docs/`, which is the committed copy of the site, so never edit `docs/` by hand.
+- `npx tsc -p . --noEmit --composite false`: typecheck. `src/components/Code/Python.tsx` has old errors, anything else is new.
+- `npm run lint` is broken: ESLint 9 is installed but the config is still `.eslintrc.cjs`
+- There are no tests. Check changes with the typecheck, a build, and a look in the browser.
+- On Windows, a build that fails with "No matching HTML proxy module" was started from a lowercase `c:` path. Run it from `C:`.
+
+## Layout
+
+- `src/code/<language>/<topic>/<name>.<ext>`: the snippets, imported as raw text. Every language has the same files.
+- `src/sections/<Topic>/<Topic>.tsx`: shows a topic's snippets, one `<Tabs>` per snippet with a `<Tabs.Tab>` per language
+- `src/components/<Name>/<Name>.tsx` with `<Name>.module.sass` beside it
+- `src/styles`: global Sass. Theme variables are in `themes.sass`, colors in `colors.sass`.
+
+## Adding things
+
+- **Snippet:** add the file for every language, a `<section id>` with `<Tabs>` in the topic's section, and a link in `SidebarLinks.tsx`.
+- **Language:** add its files under `src/code`, then update `Tabs.tsx` (icon), `Code.tsx` (highlight.js), `LanguageProvider.tsx` (type), and every section. A language missing from a `<Tabs>` breaks the page when it's selected.
+- **Link preview image:** the source is `scripts/og-image.html`, its header says how to export it.
+
+## Glass theme
+
+The look is shared with the portfolio at https://jonathanlusk.dev.
+
+- `Aurora` is the backdrop, and stays static. Only the topbar and sidebar have a `backdrop-filter`; cards don't, because it made scrolling laggy.
+- Edge bending comes from `useGlassRefraction` (Chromium only, others get a plain blur).
+- `useLiteEffects` sets `data-lite` when the page runs slowly, which turns off the heaviest effects.
+- The theme switch cloud is a canvas on purpose: Firefox makes slow CSS movement choppy.
+- Scrollbars and glass need checking in Firefox as well as Chromium.
+
+## Conventions
+
+- 4-space indent, single quotes, no semicolons, default-exported function components
+- Indented Sass (`.sass`), not SCSS. Use the CSS variables so both themes work.
+- Animations respect `prefersReducedMotion()`. Hover effects sit behind `(hover: hover) and (pointer: fine)`.
