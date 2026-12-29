@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- helmet -->
+  <path d="M256 12C140 12 74 92 74 200v62l-32 38v82l54 42 34 64 78 14h96l78-14 34-64 54-42v-82l-32-38v-62C438 92 372 12 256 12z" fill="#fff" stroke="#111" stroke-width="24" stroke-linejoin="round"/>
+  <!-- ears -->
+  <path d="M54 306l44-20v110l-44-22zM458 306l-44-20v110l44-22z" fill="#8f959e"/>
+  <!-- brow -->
+  <path d="M86 196c52-26 108-36 170-36s118 10 170 36v34c-52-24-108-32-170-32S138 206 86 230z" fill="#111"/>
+  <!-- eyes -->
+  <path d="M106 246c44-20 88-24 122-14l-6 48c-8 34-36 46-66 40-32-6-50-32-50-74zM406 246c-44-20-88-24-122-14l6 48c8 34 36 46 66 40 32-6 50-32 50-74z" fill="#111"/>
+  <!-- nose -->
+  <path d="M236 290h40l18 58h-76z" fill="#c9ced6"/>
+  <!-- mouth -->
+  <path d="M256 352c-52 0-92 18-114 58l22 26c22-26 54-38 92-38s70 12 92 38l22-26c-22-40-62-58-114-58z" fill="#111"/>
+  <path d="M190 384l14 24M234 372l4 26M278 372l-4 26M322 384l-14 24" stroke="#fff" stroke-width="10"/>
+  <!-- chin -->
+  <path d="M212 430h88l14 48h-116z" fill="#8f959e"/>
+  <circle cx="158" cy="458" r="17" fill="#111"/><circle cx="354" cy="458" r="17" fill="#111"/>
+  <!-- shine -->
+  <path d="M126 146c14-42 42-68 84-80" fill="none" stroke="#c9ced6" stroke-width="14" stroke-linecap="round"/>
+</svg>

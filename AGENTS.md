@@ -25,6 +25,7 @@ Single-page cheatsheet of algorithm templates. React 19, TypeScript, Vite, Sass 
 - **Animation:** export a `Visualization` from `src/visualizations` and pass it to `<Tabs visualization>`. It builds every step up front as plain data for one of the views in `src/components/Visualizer/views`. Follow the snippet, stay around 30 steps at most, and keep captions under 60 characters or so, since the player must not change height between steps on a phone.
 - **Language:** add its files under `src/code`, then update `LANGUAGES` in `LanguageProvider.tsx` (sets the tab order), `Tabs.tsx` (icon) and `Code.tsx` (highlight.js). A snippet without a file for a language just doesn't get that tab. `src/code` is left out of the typecheck, since the snippets have placeholders.
 - **Link preview image:** the source is `scripts/og-image.html`, its header says how to export it.
+- **Favicon:** the source is `scripts/favicon.svg`. Export it to every size in `public/favicon`; `favicon.ico` holds 16, 32 and 48.
 
 ## Glass theme
 
