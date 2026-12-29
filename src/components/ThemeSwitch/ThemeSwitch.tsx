@@ -1,26 +1,10 @@
 import styles from './ThemeSwitch.module.sass'
-import { useState, useEffect } from 'react'
+import { useTheme } from '@hooks/useTheme'
+import { setTheme } from '@utils/setTheme'
+import Cloud from './Cloud'
 
 export default function ThemeSwitch() {
-    const htmlElement = document.documentElement
-    const [darkMode, setDarkMode] = useState(false)
-
-    const dispatchThemeEvent = () => {
-        const themeChangeEvent = new Event('themeChange')
-        htmlElement.dispatchEvent(themeChangeEvent)
-    }
-
-    const handleThemeChange = () => {
-        setDarkMode(!darkMode)
-        htmlElement.setAttribute('data-theme', !darkMode ? 'light' : 'dark')
-        dispatchThemeEvent()
-    }
-
-    useEffect(() => {
-        const theme = htmlElement.getAttribute('data-theme')
-        setDarkMode(theme === 'light')
-        dispatchThemeEvent()
-    }, [])
+    const { theme } = useTheme()
 
     return (
         <div className={styles.container}>
@@ -29,12 +13,13 @@ export default function ThemeSwitch() {
                 aria-label="theme switch"
                 id="theme-switch"
                 type="checkbox"
-                checked={darkMode}
-                onChange={handleThemeChange}
+                checked={theme === 'light'}
+                onChange={() => setTheme(theme === 'light' ? 'dark' : 'light')}
             />
             <label className={styles.label} htmlFor="theme-switch">
                 <span className={styles.indicator} />
                 <span className={styles.decoration} />
+                {theme === 'light' && <Cloud />}
             </label>
         </div>
     )

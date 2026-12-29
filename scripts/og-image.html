@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+    Source of public/og.webp, the image link previews show.
+    To change it: edit this file, open it in a 1200x630 viewport, screenshot it at 2x scale,
+    save that over the .webp, and raise the ?v= number in index.html so sites refetch it.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Link preview image</title>
+    <style>
+        @font-face {
+            font-family: silkscreen;
+            src: url(../src/fonts/silkscreen.woff2) format('woff2');
+        }
+
+        @font-face {
+            font-family: firacode;
+            src: url(../src/fonts/firacode.woff2) format('woff2');
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 6% 8%, #1f6fe0, transparent 460px),
+                radial-gradient(circle at 94% 12%, #a02bb8, transparent 460px),
+                radial-gradient(circle at 48% 50%, #5a35d6, transparent 420px),
+                radial-gradient(circle at 12% 98%, #0d8f9c, transparent 420px),
+                radial-gradient(circle at 94% 96%, #c93a62, transparent 420px),
+                #0a0d24;
+            height: 630px;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            width: 1200px;
+        }
+
+        h1,
+        p {
+            color: #fff;
+            left: 0;
+            margin: 0;
+            position: absolute;
+            right: 0;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        h1 {
+            background: linear-gradient(#fff 35%, #b9d4ff);
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 4px 18px rgba(120, 170, 255, .6));
+            font: 400 76px/1.1 silkscreen, monospace;
+            top: 44px;
+        }
+
+        p {
+            background: linear-gradient(rgba(255, 255, 255, .28), rgba(255, 255, 255, .06) 50%), rgba(40, 46, 84, .3);
+            border: 1.5px solid rgba(255, 255, 255, .45);
+            border-radius: 99px;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), 0 6px 20px rgba(0, 0, 0, .3);
+            font: 400 25px/1.4 firacode, monospace;
+            left: 50%;
+            padding: 8px 30px;
+            right: auto;
+            top: 148px;
+            transform: translateX(-50%);
+        }
+
+        svg {
+            inset: 0;
+            position: absolute;
+        }
+
+        .orb {
+            align-items: center;
+            backdrop-filter: blur(8px) brightness(1.2) saturate(1.5);
+            background:
+                radial-gradient(ellipse 52% 30% at 50% 17%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0)),
+                radial-gradient(circle at 50% 100%, rgba(255, 255, 255, .28), transparent 55%),
+                rgba(130, 150, 255, .16);
+            border: 1.5px solid rgba(255, 255, 255, .55);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 3px rgba(255, 255, 255, .8), inset 0 -8px 18px rgba(255, 255, 255, .16), 0 16px 34px rgba(4, 6, 24, .5);
+            box-sizing: border-box;
+            color: #fff;
+            display: flex;
+            font: 600 42px/1 firacode, monospace;
+            height: 108px;
+            justify-content: center;
+            position: absolute;
+            text-shadow: 0 2px 8px rgba(5, 8, 40, .7);
+            transform: translate(-50%, -50%);
+            width: 108px;
+        }
+
+        /* the path a search for 6 takes */
+        .lit {
+            background:
+                radial-gradient(ellipse 52% 30% at 50% 17%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0)),
+                radial-gradient(circle at 50% 100%, rgba(190, 250, 255, .55), transparent 60%),
+                rgba(60, 200, 235, .42);
+            border-color: #c9f7ff;
+            box-shadow: inset 0 2px 3px rgba(255, 255, 255, .9), inset 0 -8px 18px rgba(190, 250, 255, .35), 0 0 42px rgba(95, 227, 255, .65), 0 16px 34px rgba(4, 6, 24, .45);
+        }
+    </style>
+</head>
+
+<body>
+    <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" stroke-linecap="round">
+        <defs>
+            <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" /></filter>
+        </defs>
+        <g stroke="#fff" stroke-opacity=".4" stroke-width="4">
+            <path d="M600 290 L870 400" />
+            <path d="M330 400 L180 530" />
+            <path d="M870 400 L720 530" />
+            <path d="M870 400 L1020 530" />
+        </g>
+        <g id="path" stroke="#8df0ff" stroke-width="6">
+            <path d="M600 290 L330 400" />
+            <path d="M330 400 L480 530" />
+        </g>
+        <use href="#path" filter="url(#glow)" />
+    </svg>
+    <div class="orb lit" style="left: 600px; top: 290px">8</div>
+    <div class="orb lit" style="left: 330px; top: 400px">4</div>
+    <div class="orb" style="left: 870px; top: 400px">12</div>
+    <div class="orb" style="left: 180px; top: 530px">2</div>
+    <div class="orb lit" style="left: 480px; top: 530px">6</div>
+    <div class="orb" style="left: 720px; top: 530px">10</div>
+    <div class="orb" style="left: 1020px; top: 530px">14</div>
+
+    <h1>LeetCode Cheatsheet</h1>
+    <p>algorithms, data structures &amp; big o</p>
+</body>
+
+</html>

@@ -4,17 +4,21 @@ import React from 'react'
 import { LanguageProvider } from '@components/Language/LanguageProvider'
 import { SidebarProvider } from '@components/Sidebar/SidebarProvider'
 
-import Background from '@components/Background/Background'
+import Aurora from '@components/Aurora/Aurora'
 import Appbar from '@/components/AppBar/AppBar'
 import Content from '@components/Content/Content'
 
+import { useLiteEffects } from '@hooks/useLiteEffects'
+
 export default function App() {
+    useLiteEffects()
+
     return (
         <React.StrictMode>
             <SidebarProvider>
                 <LanguageProvider>
                     <div className="App">
-                        <Background />
+                        <Aurora />
                         <Appbar />
                         <Content />
                     </div>

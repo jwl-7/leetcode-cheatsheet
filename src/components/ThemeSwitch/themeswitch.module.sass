@@ -25,30 +25,9 @@
             &::after
                 display: none
 
+        // the stars, Cloud.tsx takes over in the light
         .decoration
-            animation: cloud 8s linear infinite
-            border-radius: 9999px 9999px 0
-            height: 20px
-            width: 20px
-            top: 50%
-            transform: translate(0%, -50%)
-
-            &::before
-                animation: none
-                height: 10px
-                width: 10px
-                bottom: 0
-                left: -8px
-                top: auto
-
-            &::after
-                animation: none
-                border-bottom-right-radius: 9999px
-                height: 15px
-                width: 15px
-                bottom: 0
-                left: 16px
-                top: auto
+            display: none
 
 .label
     background-color: #2b2b2b
@@ -98,6 +77,13 @@
         width: 11.9px
         right: 5.1px
 
+.cloud
+    animation: cloud-in 400ms ease
+    height: 100%
+    inset: 0
+    position: absolute
+    width: 100%
+
 .decoration
     animation: twinkle 3.4s infinite -0.6s
     background-color: white
@@ -130,15 +116,9 @@
         left: 24px
         animation: twinkle 3.0s infinite -0.2s
 
-@keyframes cloud
-    0%
-        transform: translate(0%, -50%)
-
-    50%
-        transform: translate(-50%, -50%)
-
-    100%
-        transform: translate(0%, -50%)
+@keyframes cloud-in
+    from
+        opacity: 0
 
 @keyframes twinkle
     50%

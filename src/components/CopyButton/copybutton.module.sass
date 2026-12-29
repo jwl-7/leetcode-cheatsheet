@@ -1,8 +1,7 @@
 .copyButton
-    background-color: var(--copy-button-background-color)
-    border: none
-    border-bottom: 2px solid var(--tab-button-border-bottom-color)
-    border-radius: 8px
+    background-color: var(--button-background-color)
+    border: 1px solid var(--button-border-color)
+    border-radius: 14px
     box-shadow: none
     padding-left: var(--button-padding-x)
     padding-right: var(--button-padding-x)
@@ -14,25 +13,36 @@
     align-items: center
     justify-content: center
     outline: none
+    transition-duration: var(--style-transition-duration)
+    transition-property: var(--style-transition-property)
 
-    &:hover
-        background-color: var(--copy-button-hover-background-color)
+    @media (hover: hover) and (pointer: fine)
+        &:hover
+            background-color: var(--button-hover-color)
+            border-color: var(--accent-color)
+            box-shadow: var(--button-hover-shadow)
+            transform: translateY(-2px)
 
     &:active
-        background-color: var(--copy-button-active-background-color)
+        background-color: var(--button-active-color)
+        transform: scale(0.95)
+
+    &:focus-visible
+        outline: 2px solid var(--accent-color)
+        outline-offset: 2px
 
 .copySvg
     height: 100%
     width: 100%
     opacity: 1
-    fill: var(--copy-button-svg-fill-color)
+    fill: var(--button-text-color)
 
 .checkSvg
     height: 100%
     width: 100%
 
 .checkSvgPath
-    stroke: var(--copy-button-svg-fill-color)
+    stroke: var(--button-text-color)
     stroke-width: 2
     fill: none
     stroke-linecap: round

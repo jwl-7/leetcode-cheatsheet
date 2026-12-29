@@ -2,6 +2,7 @@ import styles from './Topbar.module.sass'
 
 import { useLayoutEffect, MouseEvent, RefObject, useRef } from 'react'
 import { useMediaQuery } from 'react-responsive'
+import { useGlassRefraction } from '@hooks/useGlassRefraction'
 import { useSidebar } from '@components/Sidebar/SidebarProvider'
 
 import clsx from '@/utils/clsx'
@@ -12,7 +13,7 @@ import ThemeSwitch from '@components/ThemeSwitch/ThemeSwitch'
 import Github from '@icons/Github'
 
 interface TopbarProps {
-    forwardedRef: RefObject<HTMLDivElement>
+    forwardedRef: RefObject<HTMLDivElement | null>
 }
 
 export default function Topbar({ forwardedRef }: TopbarProps) {
@@ -38,6 +39,8 @@ export default function Topbar({ forwardedRef }: TopbarProps) {
         observer.observe(ref.current)
         return () => observer.disconnect()
     }, [])
+
+    useGlassRefraction(ref, 'topbar-refraction')
 
     const handleTitleClick = (event: MouseEvent<HTMLAnchorElement>) => {
         event.preventDefault()

@@ -1,19 +1,19 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { readLite, readTheme } from '@utils/setTheme'
 
 export function useTheme() {
-    const htmlElement = document.documentElement
-    const [theme, setTheme] = useState('light')
-
-    const handleThemeChange = () => {
-        const newTheme = htmlElement.getAttribute('data-theme') ?? 'light'
-        setTheme(newTheme)
-    }
+    const [theme, setTheme] = useState(readTheme)
+    const [isLite, setIsLite] = useState(readLite)
 
     useEffect(() => {
-        htmlElement.addEventListener('themeChange', handleThemeChange)
+        const root = document.documentElement
+        const handleThemeChange = () => {
+            setTheme(readTheme())
+            setIsLite(readLite())
+        }
+        root.addEventListener('themeChange', handleThemeChange)
+        return () => root.removeEventListener('themeChange', handleThemeChange)
+    }, [])
 
-        return () => htmlElement.removeEventListener('themeChange', handleThemeChange)
-    }, [htmlElement])
-
-    return theme
+    return { theme, isLite }
 }

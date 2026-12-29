@@ -1,8 +1,8 @@
 .topbar
-    background-color: var(--glass-background-color)
-    backdrop-filter: var(--glass-backdrop-filter)
+    background-color: var(--bar-background-color)
+    backdrop-filter: var(--bar-backdrop-filter)
     border: var(--glass-border)
-    border-radius: var(--glass-border-radius)
+    border-radius: 38px
     box-shadow: var(--glass-box-shadow)
     display: flex
     flex-direction: column
@@ -10,12 +10,11 @@
     overflow: hidden
     min-height: var(--topbar-height)
     padding: var(--topbar-padding)
-    left: 4px
-    right: 0
-    top: 4px
+    left: var(--bar-inset)
+    right: var(--bar-inset)
+    top: var(--topbar-top)
     transition-property: var(--style-transition-property)
     transition-duration: var(--style-transition-duration)
-    width: calc(100% - 8px)
     z-index: 999
 
 .container
@@ -49,7 +48,7 @@
 .iconLink
     display: inline-block
     border: 1px solid var(--nav-icon-link-color)
-    border-radius: var(--button-border-radius)
+    border-radius: 14px
     height: 44px
     width: 44px
     padding: 4px

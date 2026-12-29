@@ -1,11 +1,15 @@
 :root
+    --bar-backdrop-filter: blur(14px) saturate(1.6)
+    --bar-inset: 16px
+    --topbar-top: 12px
     --accordion-button-font-size: 1.25rem
     --button-padding-x: 16px
     --button-padding-y: 4px
     --button-border-radius: 4px
     --button-font-size: 1.375rem
+    --button-hover-shadow: 0 6px 16px rgba(30, 50, 140, 0.25)
     --bigo-chart-label-font-size: 1.5rem
-    --brand-color: var(--color-white-alpha-4)
+    --brand-color: var(--topbar-title-color)
     --card-border-radius: 6px
     --card-font-size: 1.125rem
     --card-padding: 20px
@@ -15,21 +19,17 @@
     --code-line-hover-color: var(--color-code-mist)
     --code-line-number-color: var(--color-code-carbon)
     --code-line-number-hover-color: var(--color-code-slate)
-    --copy-button-background-color: var(--color-white-alpha-6)
-    --copy-button-hover-background-color: var(--color-white-alpha-7)
-    --copy-button-active-background-color: var(--color-frost-white)
-    --copy-button-svg-fill-color: var(--color-black-alpha-5)
-    --content-margin-left: 308px
-    --content-margin-right: 4px
-    --content-margin-top: calc(var(--topbar-height) + 8px)
-    --content-margin-bottom: 4px
+    --content-margin-left: calc(var(--sidebar-width) + var(--bar-inset) * 2)
+    --content-margin-right: var(--bar-inset)
+    --content-margin-top: calc(var(--topbar-top) + var(--topbar-height) + 16px)
+    --content-margin-bottom: var(--bar-inset)
     --font-family-sans-serif: 'Segoe UI', Roboto, sans-serif
     --font-family-monospace: firacode, monospace
     --font-size: 1rem
     --font-weight: 400
-    --glass-backdrop-filter: blur(8px)
-    --glass-border-radius: 12px
-    --glass-box-shadow: 0 4px 30px var(--color-black-alpha-1)
+    --glass-border-radius: 24px
+    --glass-border: 1px solid var(--glass-border-color)
+    --glass-box-shadow: var(--box-shadow-liquid-glass)
     --gutter-spacing: 2rem
     --h1-font-family: silkscreen, monospace
     --h3-font-family: firacode, monospace
@@ -38,60 +38,125 @@
     --h3-font-size: 1.5rem
     --header-font-weight: 500
     --line-height: 1.5
-    --link-hover-color: var(--color-azure)
     --link-overflow-mask: var(--gradient-mask-right)
-    --tab-button-border-bottom-color: var(--color-white-alpha-6)
     --table-border-color: var(--color-white-alpha-6)
     --table-font-family: var(--font-family-sans-serif)
     --table-font-size: 1.25rem
-    --table-wrapper-border-color: var(--color-black-alpha-3)
-    --table-wrapper-backdrop-filter: blur(32px)
-    --topbar-title-color: var(--color-white-alpha-8)
+    --table-wrapper-border-color: var(--glass-border-color)
     --topbar-title-hover-color: var(--gradient-pastel-rainbow)
     --topbar-brand-font-size: var(--h1-font-size)
     --topbar-brand-gradient: var(--gradient-oceanic-blue)
     --topbar-height: 64px
     --topbar-padding: 6px 32px
-    --section-header-background: var(--gradient-pastel-rainbow-transparent)
+    --section-header-background: var(--glass-background-color)
     --sidebar-width: 300px
     --style-transition-property: background, background-color, background-image, border-color, border-radius, box-shadow, color, fill, height, max-height, opacity, stroke, transform, outline, filter, backdrop-filter, width, top, right, bottom, left, outline-color, column-gap, gap
     --style-transition-duration: 300ms
 
+    @media (max-width: 768px)
+        --bar-inset: 8px
+        --topbar-padding: 6px 20px
+
+// translucent surfaces over the Aurora backdrop. only the topbar and sidebar blur what's
+// behind them, cards sit on a smooth gradient so they don't need to
 [data-theme=light]
-    --accordion-button-background-color: var(--color-white-alpha-5)
-    --accordion-button-chevron-color: var(--color-black-alpha-4)
-    --accordion-content-background-color: var(--color-white-alpha-7)
-    --background-image: url('@images/bg-cotton-orb.webp')
-    --glass-background-color: var(--color-white-alpha-2)
-    --glass-border: 1px solid var(--color-white-alpha-3)
+    --accent-color: #1f5fd0
+    --accordion-button-background-color: rgba(64, 92, 190, 0.14)
+    --accordion-button-border-color: rgba(64, 86, 170, 0.32)
+    --accordion-button-chevron-color: #1f2754
+    --accordion-button-text-color: #1f2754
+    --accordion-content-background-color: rgba(255, 255, 255, 0.35)
+    --aurora-1: #7db8ff
+    --aurora-2: #ffa3d5
+    --aurora-3: #84e6d3
+    --aurora-4: #ffc08f
+    --aurora-5: #c3adff
+    --background-color: #eaf0ff
+    --bar-background-color: rgba(255, 255, 255, 0.62)
+    --button-active-color: var(--color-white)
+    --button-background-color: rgba(255, 255, 255, 0.6)
+    --button-border-color: rgba(255, 255, 255, 0.95)
+    --button-hover-color: rgba(255, 255, 255, 0.85)
+    --button-text-color: #2a3363
+    --chart-ink-color: #1f2754
+    --code-background-color: #262640
+    --glass-background-color: rgba(255, 255, 255, 0.45)
+    --glass-border-color: rgba(255, 255, 255, 0.8)
     --glass-tr-box-shadow: 0 4px 12px var(--color-black-alpha-1)
     --link-hover-background-color: var(--color-white-alpha-7)
+    --link-hover-color: var(--accent-color)
+    --nav-icon-link-active-color: var(--color-white)
+    --nav-icon-link-color: rgba(70, 85, 150, 0.3)
+    --nav-icon-link-hover-color: var(--color-white-alpha-7)
+    --nav-link-active-color: var(--accent-color)
+    --scrollbar-color: rgba(64, 86, 170, 0.45)
+    --svg-github-fill: #1f2754
     --table-cell-text-color: var(--color-gunmetal)
     --table-wrapper-background-color: var(--color-white-alpha-4)
-    --text-color: var(--color-comet)
-    --nav-icon-link-color: var(--color-white-alpha-9)
-    --nav-icon-link-hover-color: var(--color-white-alpha-7)
-    --nav-icon-link-active-color: var(--color-white-alpha-8)
-    --nav-link-active-color: var(--color-white-alpha-8)
-    --toggler-icon-color: var(--color-black-alpha-6)
-    --svg-github-fill: #181616
+    --text-color: #363f6b
+    --toggler-icon-color: #363f6b
+    --topbar-title-color: #1f2754
     color-scheme: light
 
 [data-theme=dark]
-    --accordion-button-background-color: var(--color-black-alpha-4)
-    --accordion-button-chevron-color: var(--color-white-alpha-4)
-    --accordion-content-background-color: var(--color-black-alpha-2)
-    --background-image: url('@images/bg-city-night.webp')
-    --glass-background-color: var(--color-black-alpha-2)
-    --glass-border: 1px solid var(--color-black-alpha-3)
-    --glass-tr-box-shadow: 0 2px 8px var(--color-white-alpha-9)
-    --link-hover-background-color: var(--color-black-alpha-4)
+    --accent-color: #78dce8
+    --accordion-button-background-color: rgba(255, 255, 255, 0.1)
+    --accordion-button-border-color: var(--glass-border-color)
+    --accordion-button-text-color: var(--text-color)
+    --accordion-button-chevron-color: var(--color-white-alpha-7)
+    --accordion-content-background-color: rgba(255, 255, 255, 0.05)
+    --aurora-1: #1f6fe0
+    --aurora-2: #a02bb8
+    --aurora-3: #0d8f9c
+    --aurora-4: #c93a62
+    --aurora-5: #5a35d6
+    --background-color: #0a0d24
+    --bar-background-color: rgba(14, 18, 48, 0.62)
+    --button-active-color: rgba(255, 255, 255, 0.32)
+    --button-background-color: rgba(255, 255, 255, 0.14)
+    --button-border-color: rgba(255, 255, 255, 0.32)
+    --button-hover-color: rgba(255, 255, 255, 0.24)
+    --button-text-color: var(--color-white)
+    --chart-ink-color: var(--color-white)
+    --code-background-color: rgba(8, 10, 28, 0.6)
+    --glass-background-color: rgba(14, 18, 48, 0.38)
+    --glass-border-color: rgba(255, 255, 255, 0.2)
+    --glass-tr-box-shadow: 0 4px 12px var(--color-black-alpha-3)
+    --link-hover-background-color: rgba(255, 255, 255, 0.12)
+    --link-hover-color: var(--accent-color)
+    --nav-icon-link-active-color: rgba(255, 255, 255, 0.32)
+    --nav-icon-link-color: rgba(255, 255, 255, 0.32)
+    --nav-icon-link-hover-color: rgba(255, 255, 255, 0.24)
+    --nav-link-active-color: var(--accent-color)
+    --scrollbar-color: rgba(255, 255, 255, 0.35)
+    --svg-github-fill: var(--color-white)
     --table-cell-text-color: var(--color-frost-white)
     --table-wrapper-background-color: var(--color-black-alpha-1)
-    --text-color: var(--color-platinum)
-    --nav-icon-link-color: var(--color-white-alpha-8)
-    --nav-icon-link-hover-color: var(--color-white-alpha-4)
-    --nav-icon-link-active-color: var(--color-black-alpha-6)
-    --nav-link-active-color: var(--color-black-alpha-6)
-    --toggler-icon-color: var(--color-white-alpha-8)
-    --svg-github-fill: var(--color-white)
+    --text-color: #e4e8f7
+    --toggler-icon-color: var(--color-white)
+    --topbar-title-color: var(--color-white)
+    color-scheme: dark
+
+@media (prefers-reduced-transparency: reduce)
+    :root
+        --bar-backdrop-filter: none
+
+    [data-theme=light]
+        --bar-background-color: #f7f9ff
+        --glass-background-color: #f7f9ff
+
+    [data-theme=dark]
+        --bar-background-color: #171b3a
+        --code-background-color: #0d1028
+        --glass-background-color: #171b3a
+
+// set by useLiteEffects when the page runs slowly
+[data-lite]
+    --bar-backdrop-filter: none
+    --glass-box-shadow: none
+
+    &[data-theme=light]
+        --bar-background-color: rgba(255, 255, 255, 0.92)
+
+    &[data-theme=dark]
+        --bar-background-color: rgba(14, 18, 48, 0.92)

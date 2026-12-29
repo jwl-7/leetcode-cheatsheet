@@ -1,14 +1,14 @@
 .sidebar
     position: fixed
-    top: calc(4px + var(--topbar-height) + 4px)
-    bottom: 4px
-    left: 4px
-    background-color: var(--glass-background-color)
-    backdrop-filter: var(--glass-backdrop-filter)
+    top: calc(var(--topbar-top) + var(--topbar-height) + 16px)
+    bottom: var(--bar-inset)
+    left: var(--bar-inset)
+    background-color: var(--bar-background-color)
+    backdrop-filter: var(--bar-backdrop-filter)
     border: var(--glass-border)
     border-radius: var(--glass-border-radius)
     box-shadow: var(--glass-box-shadow)
-    padding: 8px
+    padding: 12px
     margin: 0
     transition-duration: var(--style-transition-duration)
     transition-property: var(--style-transition-property)
@@ -32,28 +32,49 @@
     overflow-y: auto
     overscroll-behavior: contain
     max-height: 100%
-    width: 100%
-    border-radius: 4px
+    // reaches over the panel's padding, so the scrollbar sits beside the rows and not on them
+    margin-right: -12px
+    border-radius: 12px
     transition-duration: var(--style-transition-duration)
     transition-property: var(--style-transition-property)
     z-index: 999
 
+// webkit scrollbars take up space, the 12px one here fills the padding exactly
+@supports selector(::-webkit-scrollbar)
+    .scrollContainer
+        scrollbar-gutter: stable
+
+        &::-webkit-scrollbar
+            width: 12px
+
+        &::-webkit-scrollbar-track
+            background: transparent
+
+        &::-webkit-scrollbar-thumb
+            background-color: var(--scrollbar-color)
+            background-clip: content-box
+            border: 3px solid transparent
+            border-radius: 999px
+
+// firefox floats its scrollbar over the content, so the padding makes room for it
+@supports not selector(::-webkit-scrollbar)
+    .scrollContainer
+        padding-right: 12px
+        scrollbar-color: var(--scrollbar-color) transparent
+        scrollbar-width: thin
+
 @keyframes sidebar-enter
     from
-        transform: translateX(calc(-1 * (var(--sidebar-width) + 4px)))
+        transform: translateX(calc(-1 * (var(--sidebar-width) + var(--bar-inset))))
         opacity: 0.7
-        backdrop-filter: blur(20px)
     to
         transform: translateX(0)
         opacity: 1
-        backdrop-filter: var(--glass-backdrop-filter)
 
 @keyframes sidebar-exit
     from
         transform: translateX(0)
         opacity: 1
-        backdrop-filter: var(--glass-backdrop-filter)
     to
-        transform: translateX(calc(-1 * (var(--sidebar-width) + 4px)))
+        transform: translateX(calc(-1 * (var(--sidebar-width) + var(--bar-inset))))
         opacity: 0.7
-        backdrop-filter: blur(20px)

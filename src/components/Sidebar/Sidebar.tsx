@@ -3,13 +3,14 @@ import styles from './Sidebar.module.sass'
 import { RefObject, useRef, useState } from 'react'
 import { useMediaQuery } from 'react-responsive'
 import { useClickOutside } from '@/hooks/useClickOutside'
+import { useGlassRefraction } from '@hooks/useGlassRefraction'
 import { useSidebar } from '@components/Sidebar/SidebarProvider'
 
 import clsx from '@utils/clsx'
 import SidebarLinks from './SidebarLinks'
 
 interface SidebarProps {
-    hamburgerButtonRef: RefObject<HTMLDivElement>
+    hamburgerButtonRef: RefObject<HTMLDivElement | null>
 }
 
 export default function Sidebar({ hamburgerButtonRef }: SidebarProps) {
@@ -38,6 +39,7 @@ export default function Sidebar({ hamburgerButtonRef }: SidebarProps) {
         if (!isSidebarOpen) setShouldHide(true)
     }
 
+    useGlassRefraction(ref, 'sidebar-refraction')
     useClickOutside([ref, hamburgerButtonRef], hideSidebarMd)
 
     return (

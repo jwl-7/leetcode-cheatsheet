@@ -3,6 +3,13 @@
 
 <head>
     <title>LeetCode Cheatsheet</title>
+    <script>
+        // restores the visitor's theme before the first paint, storage throws when it's blocked
+        try {
+            const theme = localStorage.getItem('theme')
+            if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+        } catch {}
+    </script>
     <meta charset="utf-8">
     <meta name="description" content="LeetCode Cheatsheet" />
     <meta name="viewport" content="initial-scale=1, width=device-width" />
@@ -10,8 +17,13 @@
     <meta property="og:site_name" content="LeetCode Cheatsheet" />
     <meta property="og:title" content="LeetCode Cheatsheet" />
     <meta property="og:description" content="lol algorithms" />
-    <meta property="og:image" content="/leetcode-cheatsheet/favicon/android-chrome-512x512.png" />
-    <meta property="og:url" content="/leetcode-cheatsheet/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jwl-7.github.io/leetcode-cheatsheet/" />
+    <meta property="og:image" content="https://jwl-7.github.io/leetcode-cheatsheet/og.webp?v=1" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1260" />
+    <meta property="og:image:alt" content="LeetCode Cheatsheet, above a glowing glass binary search tree" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">

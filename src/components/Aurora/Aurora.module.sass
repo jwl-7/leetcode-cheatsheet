@@ -1,0 +1,8 @@
+// one static layer on purpose, moving it would re-render the glass above it every frame
+.aurora
+    background: radial-gradient(circle at 6% 8%, var(--aurora-1), transparent max(30vw, 280px)), radial-gradient(circle at 92% 14%, var(--aurora-2), transparent max(32vw, 280px)), radial-gradient(circle at 44% 36%, var(--aurora-5), transparent max(22vw, 220px)), radial-gradient(circle at 40% 96%, var(--aurora-3), transparent max(30vw, 280px)), radial-gradient(circle at 94% 100%, var(--aurora-4), transparent max(26vw, 240px))
+    inset: 0
+    pointer-events: none
+    position: fixed
+    will-change: transform
+    z-index: -1
