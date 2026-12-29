@@ -21,7 +21,7 @@ def insertion_sort(arr: list, left: int, right: int) -> None:
     for i in range(left + 1, right + 1):
         key = arr[i]
 
-        while i > 0 and key < arr[i - 1]:
+        while i > left and key < arr[i - 1]:
             arr[i] = arr[i - 1]
             i -= 1
 

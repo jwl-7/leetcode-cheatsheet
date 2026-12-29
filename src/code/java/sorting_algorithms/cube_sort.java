@@ -9,21 +9,20 @@ public static void cubeSort(int[] arr, int processors) {
     int subarraySize = (n + processors - 1) / processors;
 
     for (int i = 0; i < processors; i++) {
-        int[] subarray = new int[Math.min(subarraySize, n - i * subarraySize)];
-        System.arraycopy(arr, i * subarraySize, subarray, 0, subarray.length);
+        int start = Math.min(i * subarraySize, n);
+        int end = Math.min(start + subarraySize, n);
+        int[] subarray = Arrays.copyOfRange(arr, start, end);
         Arrays.sort(subarray);
         subarrays.add(subarray);
     }
 
-    for (int dimension = 0; dimension < Integer.SIZE - 1; dimension++) {
-        for (int i = 0; i < processors; i++) {
-            int partner = i ^ (1 << dimension);
-
-            if (i < partner && partner < processors) {
-                int[] merged = merge(subarrays.get(i), subarrays.get(partner));
-                System.arraycopy(merged, 0, subarrays.get(i), 0, subarraySize);
-                System.arraycopy(merged, subarraySize, subarrays.get(partner), 0, subarraySize);
-            }
+    for (int step = 0; step < processors; step++) {
+        for (int i = step % 2; i < processors - 1; i += 2) {
+            int[] left = subarrays.get(i);
+            int[] right = subarrays.get(i + 1);
+            int[] merged = merge(left, right);
+            System.arraycopy(merged, 0, left, 0, left.length);
+            System.arraycopy(merged, left.length, right, 0, right.length);
         }
     }
 

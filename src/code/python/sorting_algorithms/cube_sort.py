@@ -1,7 +1,7 @@
 def cube_sort(arr: list, processors: int) -> None:
     n = len(arr)
     subarrays = []
-    subarray_size = n // processors
+    subarray_size = -(-n // processors)
 
     for i in range(processors):
         subarray = arr[i * subarray_size : (i + 1) * subarray_size]
@@ -10,15 +10,10 @@ def cube_sort(arr: list, processors: int) -> None:
     for subarray in subarrays:
         subarray.sort()
 
-    for dimension in range(processors.bit_length() - 1):
-        for i in range(processors):
-            partner = i ^ (1 << dimension)
-            if i < partner:
-                merged = subarrays[i] + subarrays[partner]
-            else:
-                merged = subarrays[partner] + subarrays[i]
-            merged.sort()
+    for step in range(processors):
+        for i in range(step % 2, processors - 1, 2):
+            merged = sorted(subarrays[i] + subarrays[i + 1])
             subarrays[i] = merged[:subarray_size]
-            subarrays[partner] = merged[subarray_size:]
+            subarrays[i + 1] = merged[subarray_size:]
 
     arr[:] = [num for subarray in subarrays for num in subarray]

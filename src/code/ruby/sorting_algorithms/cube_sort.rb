@@ -1,26 +1,20 @@
 def cube_sort(arr, processors)
   n             = arr.size
   subarrays     = []
-  subarray_size = n / processors
+  subarray_size = (n + processors - 1) / processors
 
   (0...processors).each do |i|
-    subarray = arr[i * subarray_size, subarray_size]
+    subarray = arr[i * subarray_size, subarray_size] || []
     subarrays << subarray
   end
 
   subarrays.each(&:sort!)
 
-  (0...(processors.bit_length - 1)).each do |dimension|
-    (0...processors).each do |i|
-      partner = i ^ (1 << dimension)
-      if i < partner
-        merged = subarrays[i] + subarrays[partner]
-      else
-        merged = subarrays[partner] + subarrays[i]
-      end
-      merged.sort!
-      subarrays[i] = merged[0...subarray_size]
-      subarrays[partner] = merged[subarray_size, subarray_size]
+  (0...processors).each do |step|
+    (step % 2...processors - 1).step(2) do |i|
+      merged = (subarrays[i] + subarrays[i + 1]).sort
+      subarrays[i] = merged.take(subarray_size)
+      subarrays[i + 1] = merged.drop(subarray_size)
     end
   end
 

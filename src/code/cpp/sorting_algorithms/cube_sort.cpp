@@ -1,6 +1,5 @@
 #include <vector>
 #include <algorithm>
-#include <cmath>
 
 using namespace std;
 
@@ -8,28 +7,24 @@ using namespace std;
 void CubeSort(vector<int>& arr, int processors) {
     int n = arr.size();
     vector<vector<int>> subarrays;
-    int subarray_size = n / processors;
+    int subarray_size = (n + processors - 1) / processors;
 
     for (int i = 0; i < processors; ++i) {
-        vector<int> subarray(arr.begin() + i * subarray_size, arr.begin() + (i + 1) * subarray_size);
+        int start = min(i * subarray_size, n);
+        int end = min(start + subarray_size, n);
+        vector<int> subarray(arr.begin() + start, arr.begin() + end);
         sort(subarray.begin(), subarray.end());
         subarrays.push_back(subarray);
     }
 
-    for (int dimension = 0; dimension < log2(processors); ++dimension) {
-        for (int i = 0; i < processors; ++i) {
-            int partner = i ^ (1 << dimension);
-            vector<int> merged;
-            if (i < partner) {
-                merged = subarrays[i];
-                merged.insert(merged.end(), subarrays[partner].begin(), subarrays[partner].end());
-            } else {
-                merged = subarrays[partner];
-                merged.insert(merged.end(), subarrays[i].begin(), subarrays[i].end());
-            }
+    for (int step = 0; step < processors; ++step) {
+        for (int i = step % 2; i < processors - 1; i += 2) {
+            vector<int> merged = subarrays[i];
+            merged.insert(merged.end(), subarrays[i + 1].begin(), subarrays[i + 1].end());
             sort(merged.begin(), merged.end());
-            subarrays[i].assign(merged.begin(), merged.begin() + subarray_size);
-            subarrays[partner].assign(merged.begin() + subarray_size, merged.end());
+            int split = subarrays[i].size();
+            subarrays[i].assign(merged.begin(), merged.begin() + split);
+            subarrays[i + 1].assign(merged.begin() + split, merged.end());
         }
     }
 
